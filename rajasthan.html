@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VNM Solar in Rajasthan | Shared Solar Guide</title>
+<meta name="description" content="Virtual Net Metering in Rajasthan — RERC regulations, JVVNL, AVVNL, JDVVNL tariffs, highest solar irradiance in India, eligibility, and how to apply.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:#1e293b;background:#fff;overflow-x:hidden}
+a{text-decoration:none}
+#progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#16a34a,#86efac);width:0%;z-index:1001;transition:width .1s}
+nav{position:fixed;top:3px;left:0;right:0;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.06);z-index:1000}
+.nav-logo{font-weight:800;font-size:1rem;color:#16a34a;display:flex;align-items:center;gap:8px}
+.nav-logo span{color:#0f172a}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-link{font-size:.875rem;font-weight:500;color:#64748b;transition:color .2s}
+.nav-link:hover{color:#16a34a}
+.nav-cta{background:#16a34a;color:white;padding:9px 20px;border-radius:8px;font-weight:700;font-size:.875rem;transition:all .2s}
+.nav-cta:hover{background:#15803d;transform:translateY(-1px);box-shadow:0 4px 16px rgba(22,163,74,.3)}
+.chapter-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#16a34a;margin-bottom:14px}
+.section-h2{font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;line-height:1.2;margin-bottom:14px;color:#0f172a}
+.section-p{font-size:1.05rem;color:#64748b;line-height:1.75;max-width:620px}
+section{padding:88px 24px}
+.container{max-width:860px;margin:0 auto}
+.btn-primary{background:#16a34a;color:white;padding:14px 28px;border-radius:10px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:8px;transition:all .2s;border:none;cursor:pointer;font-family:inherit}
+.btn-primary:hover{background:#15803d;transform:translateY(-1px);box-shadow:0 8px 24px rgba(22,163,74,.35)}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.fd1{transition-delay:.1s}.fd2{transition-delay:.2s}.fd3{transition-delay:.3s}.fd4{transition-delay:.4s}
+#hero{color:white;min-height:80vh;display:flex;align-items:center;padding:120px 32px 80px;background:linear-gradient(145deg,#0d1f0e 0%,#0f172a 100%);position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(22,163,74,.15) 0%,transparent 60%)}
+.hero-content{position:relative;z-index:1;max-width:760px;margin:0 auto;width:100%}
+.breadcrumb{font-size:.85rem;color:rgba(255,255,255,.5);margin-bottom:24px}
+.breadcrumb a{color:rgba(255,255,255,.5);transition:color .2s}
+.breadcrumb a:hover{color:#86efac}
+.hero-headline{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;line-height:1.1;margin-bottom:20px}
+.hero-headline .accent{color:#86efac}
+.stat-badges{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
+.stat-badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 20px;text-align:center}
+.stat-badge .sb-val{font-size:1.5rem;font-weight:800;color:#86efac}
+.stat-badge .sb-label{font-size:.73rem;color:rgba(255,255,255,.5);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+.checklist{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.check-item{display:flex;align-items:flex-start;gap:14px;background:#f8fafc;border-radius:12px;padding:18px 20px}
+.check-icon{width:28px;height:28px;background:#16a34a;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:.9rem;flex-shrink:0;margin-top:1px}
+.check-body h4{font-weight:700;font-size:.95rem;color:#0f172a;margin-bottom:4px}
+.check-body p{font-size:.87rem;color:#64748b;line-height:1.6}
+.regulator-box{background:#0f172a;color:white;border-radius:16px;padding:28px;margin-bottom:32px}
+.regulator-box h4{font-size:1rem;font-weight:700;color:#86efac;margin-bottom:8px}
+.regulator-box p{font-size:.9rem;color:rgba(255,255,255,.7);line-height:1.65}
+table{width:100%;border-collapse:collapse;margin-top:20px;border-radius:12px;overflow:hidden}
+thead{background:#0f172a;color:white}
+th{padding:14px 18px;text-align:left;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+td{padding:13px 18px;font-size:.9rem;border-bottom:1px solid #f1f5f9}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even){background:#f8fafc}
+.solar-stat{display:inline-flex;align-items:center;gap:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px 20px;margin-top:20px;font-size:.95rem;font-weight:600;color:#166534}
+.highlight-banner{background:linear-gradient(135deg,#f59e0b,#d97706);color:white;border-radius:12px;padding:16px 22px;margin-bottom:24px;font-size:.9rem;font-weight:600}
+.timeline{display:flex;flex-direction:column;gap:0;position:relative;margin-top:36px}
+.timeline::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:2px;background:#e2e8f0}
+.tl-step{display:flex;gap:20px;padding-bottom:32px;position:relative}
+.tl-step:last-child{padding-bottom:0}
+.tl-num{width:42px;height:42px;background:#16a34a;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0;z-index:1;position:relative}
+.tl-body{padding-top:8px}
+.tl-body h4{font-weight:700;font-size:.95rem;color:#0f172a;margin-bottom:6px}
+.tl-body p{font-size:.88rem;color:#64748b;line-height:1.65}
+.bill-example{background:#0f172a;color:white;border-radius:16px;padding:36px}
+.bill-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.bill-row:last-child{border-bottom:none}
+.bill-label{font-size:.9rem;color:rgba(255,255,255,.6)}
+.bill-val{font-size:1.1rem;font-weight:700;color:white}
+.bill-val.green{color:#86efac}
+.bill-val.red{color:#fca5a5}
+#cta-section{background:linear-gradient(135deg,#14532d 0%,#16a34a 100%);color:white;text-align:center}
+#cta-section .section-h2{color:white}
+#cta-section .section-p{color:rgba(255,255,255,.8);margin:0 auto 32px}
+footer{background:#0f172a;color:rgba(255,255,255,.4);text-align:center;padding:32px 24px;font-size:.85rem}
+footer a{color:rgba(255,255,255,.4);transition:color .2s}
+footer a:hover{color:#86efac}
+@media(max-width:640px){nav{padding:12px 16px}.nav-links{gap:12px}.stat-badges{gap:10px}}
+</style>
+</head>
+<body data-page="rajasthan">
+<div id="progress-bar"></div>
+<nav>
+  <a href="index.html" class="nav-logo">☀ <span>Shared<b style="color:#16a34a">Solar</b></span></a>
+  <div class="nav-links">
+    <a href="explainer.html" class="nav-link">← State guide</a>
+    <a href="index.html#cta" class="nav-cta">Get Free Estimate →</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-content">
+    <div class="breadcrumb fade-in"><a href="explainer.html">← State guide</a></div>
+    <div class="chapter-label fade-in">VNM in Rajasthan</div>
+    <h1 class="hero-headline fade-in fd1">Shared solar in Rajasthan:<br><span class="accent">your questions answered.</span></h1>
+    <div class="stat-badges fade-in fd2">
+      <div class="stat-badge"><div class="sb-val">35–50%</div><div class="sb-label">Typical savings</div></div>
+      <div class="stat-badge"><div class="sb-val">45–60 days</div><div class="sb-label">Processing time</div></div>
+      <div class="stat-badge"><div class="sb-val">5.5–6.0</div><div class="sb-label">kWh/m²/day — India's highest</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="eligibility" style="background:#fff">
+  <div class="container">
+    <div class="chapter-label fade-in">Eligibility</div>
+    <h2 class="section-h2 fade-in fd1">Are you eligible?</h2>
+    <p class="section-p fade-in fd2">Rajasthan's RERC framework is one of India's most progressive — designed to maximise access for residential and commercial consumers across all three DISCOM zones.</p>
+    <div class="checklist">
+      <div class="check-item fade-in fd1">
+        <div class="check-icon">✓</div>
+        <div class="check-body"><h4>Active connection with JVVNL, AVVNL, or JDVVNL</h4><p>You must be a metered consumer under one of Rajasthan's three DISCOMs. JVVNL covers Jaipur region, AVVNL covers Ajmer and Bikaner, and JDVVNL serves Jodhpur, Barmer, and Jaisalmer districts.</p></div>
+      </div>
+      <div class="check-item fade-in fd2">
+        <div class="check-icon">✓</div>
+        <div class="check-body"><h4>Group of 2 or more consumers under same DISCOM</h4><p>RERC requires a minimum of two consumers sharing the solar installation. All members must be under the same DISCOM — groups cannot cross JVVNL/AVVNL/JDVVNL boundaries.</p></div>
+      </div>
+      <div class="check-item fade-in fd3">
+        <div class="check-icon">✓</div>
+        <div class="check-body"><h4>Clear electricity account (no outstanding dues)</h4><p>All group members must have bills paid up to date. RERC's regulations require a clean account history for the preceding 6 months before VNM application submission.</p></div>
+      </div>
+      <div class="check-item fade-in fd4">
+        <div class="check-icon">✓</div>
+        <div class="check-body"><h4>Signed agreement with RERC-registered solar plant operator</h4><p>The solar plant must be registered under RERC's renewable energy regulations. We match you with approved plants and prepare all documentation end-to-end.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="details" style="background:#f8fafc">
+  <div class="container">
+    <div class="chapter-label fade-in">Regulations & tariffs</div>
+    <h2 class="section-h2 fade-in fd1">How VNM works in Rajasthan</h2>
+    <div class="highlight-banner fade-in">☀ Rajasthan has India's highest solar irradiance — 5.5–6.0 kWh/m²/day. More sunshine means more units generated, and larger bill credits per rupee invested.</div>
+    <div class="regulator-box fade-in fd2">
+      <h4>Regulator: RERC — Rajasthan Electricity Regulatory Commission</h4>
+      <p>Regulation: RERC (Connectivity, Long-term and Medium-term Access) Regulations, 2021. RERC's 2021 framework introduced clear rules for VNM credit calculation using Time-of-Day (ToD) tariff rates — credits are calculated at the rate applicable to the time slot when solar power was injected. Monthly excess credits carry forward to the next billing period.</p>
+    </div>
+    <h3 style="font-size:1.1rem;font-weight:700;color:#0f172a;margin-bottom:8px" class="fade-in">DISCOM Coverage in Rajasthan</h3>
+    <table class="fade-in fd1">
+      <thead><tr><th>DISCOM</th><th>Coverage Region</th><th>Major Cities</th></tr></thead>
+      <tbody>
+        <tr><td><strong>JVVNL</strong></td><td>Jaipur region (east Rajasthan)</td><td>Jaipur, Alwar, Bharatpur, Dausa</td></tr>
+        <tr><td><strong>AVVNL</strong></td><td>Ajmer region (central + north)</td><td>Ajmer, Bikaner, Sikar, Nagaur</td></tr>
+        <tr><td><strong>JDVVNL</strong></td><td>Jodhpur region (west Rajasthan)</td><td>Jodhpur, Udaipur, Kota, Barmer, Jaisalmer</td></tr>
+      </tbody>
+    </table>
+    <h3 style="font-size:1.1rem;font-weight:700;color:#0f172a;margin:28px 0 8px" class="fade-in">Residential Tariff Slabs (RERC)</h3>
+    <table class="fade-in fd2">
+      <thead><tr><th>Units/month</th><th>Tariff (approx)</th><th>VNM savings potential</th></tr></thead>
+      <tbody>
+        <tr><td>0 – 50 units</td><td>₹3.85/unit</td><td>Low (subsidised slab)</td></tr>
+        <tr><td>51 – 150 units</td><td>₹5.75/unit</td><td>Moderate</td></tr>
+        <tr><td>151 – 300 units</td><td>₹6.85/unit</td><td>Strong</td></tr>
+        <tr><td>301 – 500 units</td><td>₹7.50/unit</td><td>Very strong</td></tr>
+        <tr><td>500+ units</td><td>₹8.00/unit</td><td>Maximum</td></tr>
+      </tbody>
+    </table>
+    <div class="solar-stat fade-in fd3">☀ Solar irradiance: 5.5–6.0 kWh/m²/day (highest in India) | Key cities: Jaipur, Jodhpur, Udaipur, Kota, Ajmer, Bikaner</div>
+  </div>
+</section>
+
+<section id="process" style="background:#fff">
+  <div class="container">
+    <div class="chapter-label fade-in">Application process</div>
+    <h2 class="section-h2 fade-in fd1">Your path to lower bills — 5 steps</h2>
+    <div class="timeline">
+      <div class="tl-step fade-in fd1">
+        <div class="tl-num">1</div>
+        <div class="tl-body"><h4>Free eligibility check & savings estimate</h4><p>We identify your DISCOM zone (JVVNL, AVVNL, or JDVVNL), review your last 3 months of consumption, and calculate projected savings factoring in Rajasthan's superior solar yield.</p></div>
+      </div>
+      <div class="tl-step fade-in fd2">
+        <div class="tl-num">2</div>
+        <div class="tl-body"><h4>Group formation & solar plant matching</h4><p>We connect your group with a RERC-registered solar plant in the same DISCOM zone. Rajasthan's land availability means plant options are plentiful — we optimise for irradiance and proximity.</p></div>
+      </div>
+      <div class="tl-step fade-in fd3">
+        <div class="tl-num">3</div>
+        <div class="tl-body"><h4>Documentation preparation & VNM agreement</h4><p>We prepare the complete RERC-compliant application package: consumer details, KYC, plant registration, VNM agreement, and connectivity approvals. All members sign digitally or in person.</p></div>
+      </div>
+      <div class="tl-step fade-in fd4">
+        <div class="tl-num">4</div>
+        <div class="tl-body"><h4>DISCOM submission & approval (30–45 days)</h4><p>The application is submitted to your DISCOM. Rajasthan's DISCOMs have a strong track record of processing within 45 days — faster than the national average. We track and follow up throughout.</p></div>
+      </div>
+      <div class="tl-step fade-in">
+        <div class="tl-num">5</div>
+        <div class="tl-body"><h4>Credits begin on your next billing cycle</h4><p>Once approved, solar credits appear on your very next bill. RERC's ToD credit calculation ensures you get fair credit rates. Unused credits roll over to the following month automatically.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="savings-example" style="background:#0f172a">
+  <div class="container">
+    <div class="chapter-label fade-in" style="color:rgba(255,255,255,.5)">Real numbers</div>
+    <h2 class="section-h2 fade-in fd1" style="color:white">A typical Jaipur residence — before & after VNM</h2>
+    <p style="color:rgba(255,255,255,.6);font-size:.95rem;margin-bottom:32px" class="fade-in fd2">3BHK in Jaipur, JVVNL connection, average 350 units/month</p>
+    <div class="bill-example fade-in fd3">
+      <div class="bill-row"><span class="bill-label">Monthly consumption</span><span class="bill-val">350 units</span></div>
+      <div class="bill-row"><span class="bill-label">Applicable slab (301–500)</span><span class="bill-val">₹7.50/unit</span></div>
+      <div class="bill-row"><span class="bill-label">Bill before VNM</span><span class="bill-val red">~₹2,625/month</span></div>
+      <div class="bill-row"><span class="bill-label">Allocated solar share (high irradiance)</span><span class="bill-val">175 units/month</span></div>
+      <div class="bill-row"><span class="bill-label">Net billed units</span><span class="bill-val">175 units</span></div>
+      <div class="bill-row"><span class="bill-label">Bill after VNM</span><span class="bill-val green">~₹1,313/month</span></div>
+      <div class="bill-row"><span class="bill-label" style="font-weight:700;color:white">Monthly savings</span><span class="bill-val green" style="font-size:1.4rem">~₹1,312 (~50%)</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cta-section">
+  <div class="container" style="text-align:center">
+    <div class="chapter-label fade-in" style="color:rgba(255,255,255,.6)">Get started</div>
+    <h2 class="section-h2 fade-in fd1">Start your VNM journey in Rajasthan</h2>
+    <p class="section-p fade-in fd2">India's best solar resource is right above you. Get a free savings estimate — no commitment required.</p>
+    <a href="index.html#cta" class="btn-primary fade-in fd3" style="display:inline-flex;margin:0 auto">Get Free Estimate →</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 SharedSolar. VNM shared solar services across India.</p>
+  <p style="margin-top:8px"><a href="index.html">Home</a> · <a href="explainer.html">VNM Guide</a> · <a href="maharashtra.html">Maharashtra</a> · <a href="karnataka.html">Karnataka</a> · <a href="rajasthan.html">Rajasthan</a> · <a href="gujarat.html">Gujarat</a></p>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); },{threshold:0.12});
+document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+window.addEventListener('scroll', () => { const s=window.scrollY; const t=document.body.scrollHeight-window.innerHeight; document.getElementById('progress-bar').style.width=(s/t*100)+'%'; });
+</script>
+
+<!-- AI Chat Widget -->
+<style>
+#ai-chat-widget { position:fixed; bottom:24px; right:24px; z-index:9000; font-family:'Inter',sans-serif; }
+#chat-toggle { height:48px; border-radius:24px; padding:0 18px 0 14px; background:#16a34a; border:none; cursor:pointer; box-shadow:0 4px 20px rgba(22,163,74,.45); display:flex; align-items:center; gap:9px; position:relative; transition:transform .2s,box-shadow .2s; }
+.chat-toggle-label { font-size:.85rem; font-weight:700; color:white; white-space:nowrap; letter-spacing:.01em; }
+#chat-toggle:hover { transform:scale(1.08); }
+.chat-badge { position:absolute; top:-2px; right:-2px; width:18px; height:18px; background:#ef4444; color:white; border-radius:50%; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+#chat-panel { position:absolute; bottom:68px; right:0; width:340px; background:white; border-radius:20px; box-shadow:0 8px 40px rgba(0,0,0,.18); display:none; flex-direction:column; overflow:hidden; max-height:480px; }
+#chat-panel.open { display:flex; }
+.chat-header { background:linear-gradient(135deg,#0f172a,#1a3a2a); color:white; padding:18px 20px; display:flex; align-items:center; gap:13px; }
+.chat-avatar { width:38px; height:38px; background:#16a34a; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+.chat-title { font-weight:700; font-size:.95rem; }
+.chat-status { font-size:.73rem; color:#86efac; margin-top:2px; }
+.chat-body { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+.msg { max-width:85%; padding:10px 14px; border-radius:14px; font-size:.85rem; line-height:1.5; }
+.bot-msg { background:#f1f5f9; color:#1e293b; align-self:flex-start; border-radius:4px 14px 14px 14px; }
+.user-msg { background:#16a34a; color:white; align-self:flex-end; border-radius:14px 14px 4px 14px; }
+.msg-time { font-size:.7rem; color:#94a3b8; margin-top:4px; }
+.suggestions { display:flex; flex-direction:column; gap:6px; }
+.sug-btn { background:#f0fdf4; border:1px solid #bbf7d0; color:#15803d; padding:9px 13px; border-radius:9px; font-size:.8rem; cursor:pointer; text-align:left; font-family:inherit; transition:background .15s; }
+.sug-btn:hover { background:#dcfce7; }
+.typing { display:flex; gap:4px; align-items:center; padding:10px 14px; background:#f1f5f9; border-radius:4px 14px 14px 14px; align-self:flex-start; }
+.typing-dot { width:7px; height:7px; background:#94a3b8; border-radius:50%; animation:tdot .9s ease-in-out infinite; }
+.typing-dot:nth-child(2){animation-delay:.2s}.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,80%,100%{transform:scale(1);opacity:.5}40%{transform:scale(1.3);opacity:1}}
+.chat-input-row { border-top:1px solid #e2e8f0; padding:12px 14px; display:flex; gap:8px; }
+.chat-input-row input { flex:1; border:1px solid #e2e8f0; border-radius:9px; padding:9px 13px; font-size:.85rem; font-family:inherit; outline:none; }
+.chat-input-row input:focus { border-color:#16a34a; }
+.chat-input-row button { background:#16a34a; border:none; border-radius:9px; width:36px; height:36px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.chat-link { color:#16a34a; text-decoration:underline; }
+/* ---- proactive bubble ---- */
+#chat-bubble { position:absolute; bottom:58px; right:0; background:white; border:1px solid #e2e8f0; border-radius:14px; padding:11px 14px 11px 16px; max-width:270px; box-shadow:0 4px 24px rgba(0,0,0,.13); cursor:pointer; display:none; align-items:center; gap:10px; animation:bubble-in .28s ease; }
+#chat-bubble::after { content:''; position:absolute; bottom:-7px; right:22px; width:12px; height:12px; background:white; border-right:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; transform:rotate(45deg); }
+.bubble-msg { font-size:.82rem; font-weight:600; color:#0f172a; line-height:1.4; flex:1; }
+.bubble-x { background:none; border:none; color:#94a3b8; cursor:pointer; font-size:.9rem; padding:2px 4px; flex-shrink:0; line-height:1; font-family:inherit; }
+.bubble-x:hover { color:#475569; }
+@keyframes bubble-in { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+</style>
+<div id="ai-chat-widget">
+  <button id="chat-toggle" onclick="toggleChat()">
+    <svg id="chat-icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    <span id="chat-toggle-label" class="chat-toggle-label">Ask VNM Assistant</span>
+    <svg id="chat-close-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <span class="chat-badge" id="chat-badge">1</span>
+  </button>
+  <div id="chat-panel">
+    <div class="chat-header">
+      <div class="chat-avatar">☀</div>
+      <div><div class="chat-title">VNM Assistant</div><div class="chat-status">● Typically replies instantly</div></div>
+    </div>
+    <div class="chat-body" id="chat-body">
+      <div class="msg bot-msg">Hi! I'm here to help with any questions about Virtual Net Metering — eligibility, savings, state rules, or the application process.<p class="msg-time">Just now</p></div>
+      <div id="suggestions" class="suggestions"></div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Ask anything about VNM..." onkeydown="if(event.key==='Enter')sendMsg()">
+      <button onclick="sendMsg()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+    </div>
+  </div>
+  <div id="chat-bubble" onclick="openFromBubble()">
+    <span class="bubble-msg">Not sure if VNM works for you? Ask me.</span>
+    <button class="bubble-x" onclick="dismissBubble(event)" title="Dismiss">✕</button>
+  </div>
+</div>
+</div>
+<script>
+const PAGE_SUGGESTIONS={home:["What is Virtual Net Metering?","Do I need a rooftop for VNM?","How much can I realistically save?","How long does it take to start saving?"],explainer:["Which states have VNM regulations?","How are credits calculated on my bill?","What's the difference between VNM and GNM?","Can I join VNM as an individual?"],maharashtra:["Which DISCOM covers my Mumbai apartment?","How do Maharashtra tariff slabs work?","What documents does MSEDCL require?","How long does MERC approval take?"],karnataka:["Is BESCOM the right DISCOM for Bengaluru?","What are KERC's VNM rules?","Can a housing society apply in Karnataka?","What tariff rate applies to my usage level?"],rajasthan:["Why is Rajasthan ideal for solar savings?","Which DISCOM serves Jaipur?","How does RERC calculate VNM credits?","Can I apply if I'm in Jodhpur?"],gujarat:["Which DISCOM covers Ahmedabad?","What makes Gujarat's solar resource special?","How long does GERC approval take?","Can a cooperative housing society apply?"]};
+const ANSWERS={"What is Virtual Net Metering?":"VNM (Virtual Net Metering) lets you receive solar energy credits on your electricity bill — without rooftop panels. A shared solar plant generates power, feeds it into the grid, and your DISCOM credits your meter proportionally. You pay only the difference.","Do I need a rooftop for VNM?":"No — that's the whole point of VNM. The solar plant can be on farmland, an industrial rooftop, or a solar park anywhere. You benefit from the energy credits without any installation at your home or office.","How much can I realistically save?":"In Rajasthan and Gujarat (high irradiance), savings of 35–50% are common. In Maharashtra and Karnataka, expect 30–45%. Use our <a href='index.html#calculator' class='chat-link'>savings calculator</a> for a personalised estimate.","How long does it take to start saving?":"Typically 45–90 days from application to first bill credit. Rajasthan and Gujarat are faster (45–60 days); Maharashtra can take 60–90 days. Credits begin from the next billing cycle after approval.","Which states have VNM regulations?":"VNM is currently active in <strong>Maharashtra, Karnataka, Rajasthan, and Gujarat</strong>. States like Telangana, Madhya Pradesh, and UP have drafts under review. Click any highlighted state on the <a href='explainer.html#state-map' class='chat-link'>India map</a> for full details.","How are credits calculated on my bill?":"Your allocated solar share (say 280 units/month) is offset against your consumption (say 420 units). You're billed only for 140 units at the applicable tariff slab. The exact credit rate is your current tariff rate per unit — so higher-slab consumers save the most.","What's the difference between VNM and GNM?":"VNM serves multiple different consumers sharing one solar plant — ideal for housing societies and individuals. GNM serves one entity with multiple connection points (e.g., a company with several factory meters). Most individuals and societies use VNM.","Can I join VNM as an individual?":"Yes! VNM is designed for individuals, housing societies, and RWAs. You just need to be part of a group of 2+ consumers and be connected to an eligible DISCOM in a VNM-active state.","Which DISCOM covers my Mumbai apartment?":"Mumbai has two private DISCOMs alongside MSEDCL: <strong>Tata Power</strong> (central/western suburbs) and <strong>Adani Electricity</strong> (central Mumbai and Dharavi). The rest of Maharashtra is served by MSEDCL. Check your electricity bill to confirm your DISCOM.","How do Maharashtra tariff slabs work?":"MSEDCL residential tariff (approx): 0–100 units: ₹5.50/unit | 101–300 units: ₹7.90/unit | 301–500 units: ₹9.50/unit | 500+ units: ₹9.50/unit. Higher-slab consumers see the largest absolute savings with VNM.","Is BESCOM the right DISCOM for Bengaluru?":"Yes — BESCOM (Bruhat Bengaluru Electricity Supply Company) covers most of Bengaluru Urban, Rural, Ramanagara, Kolar, Chikballapur, and Tumkur districts. For Mangaluru, it's MESCOM; for Shivamogga, CESCOM; for Hubballi/Dharwad, HESCOM.","What are KERC's VNM rules?":"KERC's Wheeling and Banking of Energy Regulations (2019) govern VNM in Karnataka. Key rules: minimum group of 2 consumers, solar plant can be up to 33kV substation away, credits settled monthly at ToD tariff, excess credited to next month.","Why is Rajasthan ideal for solar savings?":"Rajasthan has India's highest solar irradiance — 5.5–6.0 kWh/m²/day. More sunshine = more units generated per installed kW = more credits per rupee invested. A plant that generates 280 units in Maharashtra might generate 340+ units in Rajasthan.","Which DISCOM serves Jaipur?":"Jaipur and surrounding districts are served by <strong>JVVNL</strong> (Jaipur Vidyut Vitran Nigam). Ajmer/Bikaner region: AVVNL. Jodhpur/Barmer/Jaisalmer region: JDVVNL. Check your bill header to confirm.","Which DISCOM covers Ahmedabad?":"Ahmedabad falls under <strong>MGVCL</strong> (Madhya Gujarat Vij Company Ltd). Surat: DGVCL. Rajkot and Saurashtra: PGVCL. North Gujarat (Mehsana, Patan): UGVCL.","What makes Gujarat's solar resource special?":"Gujarat has 300+ sunny days per year and irradiance of 5.5–6.0 kWh/m²/day. Combined with GERC's progressive VNM policy and 4 well-organised DISCOMs, it's one of the most VNM-friendly states in India.","What documents does MSEDCL require?":"Typically: copy of recent electricity bill, consumer number, Aadhaar/PAN of all group members, agreement between solar plant owner and consumer group, site details of solar plant. Our team handles the documentation — <a href='index.html#cta' class='chat-link'>get in touch</a>.","How long does MERC approval take?":"MERC's regulation mandates a 30-day processing window for the DISCOM, but practical timelines run 60–90 days including inspection and agreement execution. We track and follow up on your application throughout.","Can a housing society apply in Karnataka?":"Absolutely. Housing societies (RWAs) are one of the most common VNM applicants in Karnataka. The entire society's aggregate consumption qualifies, and each flat gets proportional credits. BESCOM has a dedicated process for society applications.","What tariff rate applies to my usage level?":"Karnataka residential tariffs (KERC): 0–30 units: ₹3.35 | 31–100: ₹5.50 | 101–200: ₹6.85 | 201–500: ₹7.90 | 500+: ₹8.50. Higher-slab consumers benefit the most from VNM credits.","How does RERC calculate VNM credits?":"RERC credits are calculated at the applicable ToD (Time-of-Day) tariff rate for the unit slot in which the solar power was injected. The credit is applied against your consumption at that same tariff rate — effectively a 1:1 unit offset at current rates.","Can I apply if I'm in Jodhpur?":"Yes — Jodhpur and western Rajasthan are served by JDVVNL (Jodhpur Vidyut Vitran Nigam). VNM is active across all three Rajasthan DISCOMs. Jodhpur actually benefits from some of the highest irradiance in the state.","How long does GERC approval take?":"Gujarat typically processes VNM applications in 45–60 days — faster than most states. GERC's regulations are clear and the 4 DISCOMs have established processes. We submit to the right DISCOM and track your application through.","Can a cooperative housing society apply?":"Yes — cooperative housing societies are fully eligible in Gujarat. PGVCL and MGVCL both have experience with society applications. You'll need a resolution from the society's governing body and aggregate meter data."};
+const FALLBACK="Great question! Our team can give you a personalised answer based on your location and usage profile. <a href='index.html#cta' class='chat-link'>Contact us →</a>";
+let chatOpen=false;
+function toggleChat(){chatOpen=!chatOpen;const p=document.getElementById('chat-panel');const i=document.getElementById('chat-icon-svg');const c=document.getElementById('chat-close-svg');const b=document.getElementById('chat-badge');const l=document.getElementById('chat-toggle-label');if(chatOpen){p.classList.add('open');i.style.display='none';c.style.display='block';b.style.display='none';if(l)l.style.display='none';}else{p.classList.remove('open');i.style.display='block';c.style.display='none';if(l)l.style.display='block';}}
+function addSuggestions(){const page=document.body.dataset.page||'home';const qs=PAGE_SUGGESTIONS[page]||PAGE_SUGGESTIONS.home;const container=document.getElementById('suggestions');container.innerHTML=qs.map(q=>`<button class="sug-btn" onclick="askQuestion('${q.replace(/'/g,"\\'")}')">💬 ${q}</button>`).join('');}
+function askQuestion(q){document.getElementById('suggestions').innerHTML='';addUserMsg(q);showTyping();setTimeout(()=>{removeTyping();addBotMsg(ANSWERS[q]||FALLBACK);},700);}
+function sendMsg(){const input=document.getElementById('chat-input');const q=input.value.trim();if(!q)return;input.value='';document.getElementById('suggestions').innerHTML='';addUserMsg(q);showTyping();setTimeout(()=>{removeTyping();const match=Object.keys(ANSWERS).find(k=>k.toLowerCase().includes(q.toLowerCase().slice(0,15)));addBotMsg(match?ANSWERS[match]:FALLBACK);},700);}
+function addUserMsg(text){const body=document.getElementById('chat-body');const div=document.createElement('div');div.className='msg user-msg';div.textContent=text;body.appendChild(div);body.scrollTop=body.scrollHeight;}
+function addBotMsg(html){const body=document.getElementById('chat-body');const div=document.createElement('div');div.className='msg bot-msg';div.innerHTML=html;body.appendChild(div);body.scrollTop=body.scrollHeight;}
+function showTyping(){const body=document.getElementById('chat-body');const div=document.createElement('div');div.className='typing';div.id='typing-indicator';div.innerHTML='<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';body.appendChild(div);body.scrollTop=body.scrollHeight;}
+function removeTyping(){const t=document.getElementById('typing-indicator');if(t)t.remove();}
+addSuggestions();
+</script>
+
+<script>
+(function(){
+  const MSGS = {
+    barrier:      "Have a concern about going solar? I can help.",
+    reveal:       "Curious how the credits actually work?",
+    calculator:   "Want to understand these savings numbers?",
+    proof:        "Do these savings apply in your area too?",
+    credits:      "Credits vary by state — want to know your rate?",
+    'state-map':  "Which state are you in? I'll tell you what to expect.",
+    eligibility:  "Not sure if you qualify? Let me check.",
+    details:      "Questions about DISCOMs or tariff slabs?",
+    process:      "Want to know what happens after you apply?"
+  };
+  const seen = new Set();
+  let dismissed = false;
+  let timerFired = false;
+
+  function isChatOpen() {
+    const p = document.getElementById('chat-panel');
+    return p && p.classList.contains('open');
+  }
+
+  function showBubble(msg) {
+    if (dismissed || isChatOpen()) return;
+    const b = document.getElementById('chat-bubble');
+    if (!b) return;
+    b.querySelector('.bubble-msg').textContent = msg;
+    b.style.display = 'flex';
+    clearTimeout(b._timer);
+    b._timer = setTimeout(() => { b.style.display = 'none'; }, 9000);
+  }
+
+  window.dismissBubble = function(e) {
+    e.stopPropagation();
+    dismissed = true;
+    const b = document.getElementById('chat-bubble');
+    if (b) b.style.display = 'none';
+  };
+
+  window.openFromBubble = function() {
+    const b = document.getElementById('chat-bubble');
+    if (b) b.style.display = 'none';
+    if (!isChatOpen()) window.toggleChat();
+  };
+
+  // Scroll-triggered
+  const io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting && !seen.has(e.target.id) && MSGS[e.target.id]) {
+        seen.add(e.target.id);
+        timerFired = true; // cancel default timer message
+        showBubble(MSGS[e.target.id]);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  Object.keys(MSGS).forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+
+  // Timer fallback — only if no section trigger fired first
+  setTimeout(function() {
+    if (!timerFired) showBubble("Not sure if VNM works for you? Ask me.");
+  }, 5000);
+})();
+</script>
+</body>
+</html>

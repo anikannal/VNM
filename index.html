@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stop Overpaying for Electricity | Shared Solar — VNM</title>
+<meta name="description" content="Save 30–50% on electricity bills without installing solar panels. Virtual Net Metering (VNM) shared solar for housing societies across India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:#1e293b;background:#fff;overflow-x:hidden}
+img{max-width:100%}
+a{text-decoration:none}
+
+/* ===== PROGRESS BAR ===== */
+#progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#16a34a,#86efac);width:0%;z-index:1001;transition:width .1s}
+
+/* ===== NAVIGATION ===== */
+nav{position:fixed;top:3px;left:0;right:0;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.06);z-index:1000;transition:box-shadow .3s}
+.nav-logo{font-weight:800;font-size:1rem;color:#16a34a;display:flex;align-items:center;gap:8px}
+.nav-logo span{color:#0f172a}
+.nav-cta{background:#16a34a;color:white;padding:9px 20px;border-radius:8px;font-weight:700;font-size:.875rem;transition:all .2s}
+.nav-cta:hover{background:#15803d;transform:translateY(-1px);box-shadow:0 4px 16px rgba(22,163,74,.3)}
+
+/* ===== TYPOGRAPHY HELPERS ===== */
+.chapter-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#16a34a;margin-bottom:14px}
+.section-h2{font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;line-height:1.2;margin-bottom:14px;color:#0f172a}
+.section-p{font-size:1.05rem;color:#64748b;line-height:1.75;max-width:620px}
+
+/* ===== LAYOUT ===== */
+section{padding:88px 24px}
+.container{max-width:860px;margin:0 auto}
+.container-wide{max-width:1100px;margin:0 auto}
+
+/* ===== BUTTONS ===== */
+.btn-primary{background:#16a34a;color:white;padding:14px 28px;border-radius:10px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:8px;transition:all .2s;border:none;cursor:pointer;font-family:inherit}
+.btn-primary:hover{background:#15803d;transform:translateY(-1px);box-shadow:0 8px 24px rgba(22,163,74,.35)}
+.btn-ghost{color:rgba(255,255,255,.8);padding:14px 24px;border-radius:10px;font-weight:500;font-size:1rem;display:inline-flex;align-items:center;gap:8px;transition:all .2s;background:transparent;border:1px solid rgba(255,255,255,.2);cursor:pointer;font-family:inherit}
+.btn-ghost:hover{color:white;border-color:rgba(255,255,255,.45)}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.fd1{transition-delay:.1s}
+.fd2{transition-delay:.2s}
+.fd3{transition-delay:.3s}
+.fd4{transition-delay:.4s}
+
+/* ======================================================
+   SECTION 1 — HERO
+====================================================== */
+#hero{color:white;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 32px 80px;position:relative;overflow:hidden}
+.hero-videobg{position:absolute;inset:0;z-index:0}
+.hero-videobg video{width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,31,.3) 0%,rgba(7,17,31,.25) 50%,rgba(7,17,31,.88) 100%),linear-gradient(105deg,rgba(7,17,31,.94) 0%,rgba(7,17,31,.62) 45%,rgba(7,17,31,.18) 100%)}
+.hero-content{position:relative;z-index:1;max-width:700px}
+
+.bill-pill{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 22px;margin-bottom:36px}
+.bill-pill-label{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.4}
+.bill-pill-label strong{display:block;font-size:1.9rem;font-weight:800;color:#fcd34d;font-variant-numeric:tabular-nums;line-height:1.1}
+.bill-pill-label span{font-size:.72rem;color:rgba(255,255,255,.35)}
+.bill-pill-divider{width:1px;height:40px;background:rgba(255,255,255,.12)}
+.bill-pill-trend{font-size:.8rem;color:#fca5a5;line-height:1.5}
+.bill-pill-trend strong{display:block;font-size:1.1rem;font-weight:700;color:#f87171}
+
+.hero-headline{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800;line-height:1.12;margin-bottom:20px}
+.hero-headline .accent{color:#86efac}
+.hero-headline .dim{color:rgba(255,255,255,.85)}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,.72);line-height:1.75;max-width:540px;margin-bottom:36px}
+.hero-sub strong{color:white}
+
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px}
+
+.hero-trust{display:flex;gap:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+.trust-item .val{font-size:1.3rem;font-weight:800;color:#86efac}
+.trust-item .lbl{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:2px}
+
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.3);font-size:.75rem;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+
+/* ======================================================
+   SECTION 2 — BARRIER
+====================================================== */
+#barrier{background:#f8fafc}
+.objection-stack{display:flex;flex-direction:column;gap:14px;margin:32px 0}
+.obj-card{display:flex;align-items:flex-start;gap:16px;background:white;border:1px solid #e2e8f0;border-radius:14px;padding:22px 24px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.obj-icon{font-size:1.6rem;flex-shrink:0;padding-top:2px}
+.obj-body h4{font-weight:700;font-size:.95rem;color:#374151;margin-bottom:5px}
+.obj-body p{font-size:.9rem;color:#64748b;line-height:1.65}
+.bridge-text{font-size:1.25rem;font-weight:700;color:#0f172a;border-left:4px solid #16a34a;padding:14px 20px;margin-top:36px;background:#f0fdf4;border-radius:0 10px 10px 0;line-height:1.55}
+
+/* ======================================================
+   SECTION 3 — REVEAL
+====================================================== */
+#reveal{background:white}
+.reveal-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:52px}
+.reveal-text-block h2{font-size:clamp(1.75rem,3.5vw,2.4rem);font-weight:800;line-height:1.2;margin-bottom:16px;color:#0f172a}
+.reveal-text-block h2 .green{color:#16a34a}
+.reveal-text-block p{font-size:1rem;color:#64748b;line-height:1.75;margin-bottom:12px}
+.reveal-text-block p+p{margin-top:0}
+
+.vnm-visual{background:linear-gradient(145deg,#f0fdf4,#ecfdf5);border:1px solid #bbf7d0;border-radius:20px;padding:32px 24px;display:flex;flex-direction:column;gap:12px}
+.vnode{background:white;border:1px solid #d1fae5;border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 8px rgba(22,163,74,.07)}
+.vnode-icon{font-size:1.6rem;flex-shrink:0}
+.vnode-text h4{font-weight:700;font-size:.9rem;color:#0f172a;margin-bottom:2px}
+.vnode-text p{font-size:.8rem;color:#64748b}
+.vnode-arrow{text-align:center;color:#86efac;font-size:1.2rem;line-height:1}
+
+.stats-rail{display:flex;gap:0;background:white;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+.stat-cell{flex:1;padding:22px 16px;text-align:center;border-right:1px solid #e2e8f0}
+.stat-cell:last-child{border-right:none}
+.stat-val{font-size:1.45rem;font-weight:800;color:#16a34a}
+.stat-lbl{font-size:.77rem;color:#94a3b8;margin-top:3px;line-height:1.4}
+
+/* ======================================================
+   SECTION 4 — HOW IT WORKS
+====================================================== */
+#how-it-works{background:#f8fafc}
+.timeline{display:flex;flex-direction:column;gap:0;margin-top:44px;max-width:680px}
+.tl-step{display:flex;gap:20px;padding-bottom:36px;position:relative;padding-left:20px}
+.tl-step:not(:last-child)::before{content:'';position:absolute;left:20px;top:44px;bottom:0;width:2px;background:#e2e8f0}
+.tl-dot{width:40px;height:40px;border-radius:50%;background:#16a34a;color:white;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;position:relative;box-shadow:0 0 0 4px #f0fdf4}
+.tl-body h3{font-size:1.1rem;font-weight:700;color:#0f172a;margin-bottom:8px;padding-top:9px}
+.tl-body p{font-size:.93rem;color:#475569;line-height:1.7}
+.tl-badge{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:white;border:1px solid #e2e8f0;border-radius:8px;padding:6px 12px;font-size:.8rem;color:#64748b}
+.tl-badge .dot{width:6px;height:6px;border-radius:50%;background:#16a34a;flex-shrink:0}
+
+.bridge-bottom{margin-top:48px;padding:28px 32px;background:linear-gradient(135deg,#0f172a,#1a2e1a);color:white;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.bridge-bottom p{font-size:1.05rem;color:rgba(255,255,255,.8);line-height:1.6;max-width:480px}
+.bridge-bottom p strong{color:white}
+.bridge-bottom a{background:#16a34a;color:white;padding:12px 24px;border-radius:9px;font-weight:700;font-size:.9rem;white-space:nowrap;transition:all .2s}
+.bridge-bottom a:hover{background:#15803d}
+
+/* ======================================================
+   SECTION 5 — CALCULATOR
+====================================================== */
+#calculator{background:linear-gradient(160deg,#0f172a 0%,#0d1f0e 100%);color:white;position:relative;overflow:hidden}
+#calculator::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(22,163,74,.12),transparent 65%)}
+
+.calc-header{text-align:center;margin-bottom:48px;position:relative;z-index:1}
+.calc-header .chapter-label{color:#86efac}
+.calc-header h2{font-size:clamp(1.75rem,4vw,2.6rem);font-weight:800;margin-bottom:12px}
+.calc-header p{color:rgba(255,255,255,.65);font-size:1.05rem;max-width:520px;margin:0 auto}
+
+/* Upload Zone */
+.upload-zone-wrap{max-width:660px;margin:0 auto;position:relative;z-index:1}
+.upload-zone{border:2px dashed rgba(255,255,255,.2);border-radius:18px;padding:44px 32px;text-align:center;cursor:pointer;transition:all .3s;background:rgba(255,255,255,.04)}
+.upload-zone:hover,.upload-zone.drag-over{border-color:#16a34a;background:rgba(22,163,74,.08)}
+.upload-zone .uz-icon{font-size:2.8rem;margin-bottom:14px}
+.upload-zone h3{font-size:1.1rem;font-weight:700;color:white;margin-bottom:8px}
+.upload-zone p{font-size:.9rem;color:rgba(255,255,255,.5);margin-bottom:20px}
+.uz-formats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.uz-tag{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6);padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:600}
+.uz-divider{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.25);font-size:.82rem;margin:0 auto 20px;max-width:320px}
+.uz-divider::before,.uz-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
+.upload-zone input[type="file"]{display:none}
+.uz-manual-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.uz-manual-input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:white;padding:11px 16px;border-radius:9px;font-size:.95rem;font-family:inherit;outline:none;width:170px;transition:border-color .2s}
+.uz-manual-input::placeholder{color:rgba(255,255,255,.3)}
+.uz-manual-input:focus{border-color:#16a34a}
+.uz-manual-select{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:white;padding:11px 16px;border-radius:9px;font-size:.95rem;font-family:inherit;outline:none;min-width:150px;transition:border-color .2s;-webkit-appearance:none}
+.uz-manual-select option{background:#1e293b;color:white}
+.uz-manual-select:focus{border-color:#16a34a}
+.uz-btn{background:#16a34a;color:white;border:none;padding:11px 24px;border-radius:9px;font-weight:700;font-size:.95rem;font-family:inherit;cursor:pointer;transition:all .2s;white-space:nowrap}
+.uz-btn:hover{background:#15803d}
+
+/* Scanning State */
+.scan-state{display:none;text-align:center;padding:40px 20px}
+.scan-state.active{display:block}
+.scan-animation{width:80px;height:80px;border-radius:50%;background:rgba(22,163,74,.1);border:2px solid rgba(22,163,74,.3);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:2rem;animation:pulse-ring 1.4s ease infinite}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(22,163,74,.4)}70%{box-shadow:0 0 0 20px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.scan-bar-wrap{height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin:20px auto;max-width:300px;overflow:hidden}
+.scan-bar{height:100%;background:linear-gradient(90deg,#16a34a,#86efac);width:0%;border-radius:2px;transition:width .1s linear}
+.scan-label{font-size:.9rem;color:rgba(255,255,255,.6)}
+
+/* Uploaded Preview */
+.bill-preview{display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px 24px;margin-bottom:20px}
+.bill-preview.active{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bill-preview-thumb{width:52px;height:64px;background:rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.bill-preview-info{flex:1}
+.bill-preview-info p{font-size:.85rem;color:rgba(255,255,255,.5);margin-bottom:2px}
+.bill-preview-info strong{color:white;font-size:.95rem}
+.bill-confirm-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%}
+.bill-confirm-row label{font-size:.85rem;color:rgba(255,255,255,.6);white-space:nowrap}
+.bill-confirm-input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:white;padding:8px 14px;border-radius:8px;font-size:1rem;font-weight:700;width:130px;font-family:inherit;outline:none}
+.bill-confirm-input:focus{border-color:#16a34a}
+.bill-confirm-state-select{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:white;padding:8px 14px;border-radius:8px;font-size:.9rem;font-family:inherit;outline:none;-webkit-appearance:none}
+.bill-confirm-state-select option{background:#1e293b}
+.bill-confirm-btn{background:#16a34a;color:white;border:none;padding:9px 20px;border-radius:8px;font-weight:700;font-size:.9rem;font-family:inherit;cursor:pointer;transition:background .2s}
+.bill-confirm-btn:hover{background:#15803d}
+
+/* Results */
+.calc-results{display:none;margin-top:8px}
+.calc-results.active{display:block}
+
+.results-header{text-align:center;margin-bottom:32px}
+.results-header h3{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.results-header p{font-size:.9rem;color:rgba(255,255,255,.55)}
+
+.scenarios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.scenario-card{border-radius:16px;padding:24px 18px;text-align:center;border:2px solid transparent;transition:all .3s;cursor:default}
+.scenario-card.conservative{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.scenario-card.moderate{background:rgba(22,163,74,.12);border-color:rgba(22,163,74,.35)}
+.scenario-card.optimistic{background:rgba(134,239,172,.08);border-color:rgba(134,239,172,.2)}
+.scenario-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.conservative .scenario-badge{background:rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
+.moderate .scenario-badge{background:rgba(22,163,74,.3);color:#86efac}
+.optimistic .scenario-badge{background:rgba(134,239,172,.15);color:#bbf7d0}
+.scenario-pct{font-size:2.2rem;font-weight:800;line-height:1;margin-bottom:4px}
+.conservative .scenario-pct{color:rgba(255,255,255,.6)}
+.moderate .scenario-pct{color:#86efac}
+.optimistic .scenario-pct{color:#bbf7d0}
+.scenario-pct-label{font-size:.75rem;color:rgba(255,255,255,.4);margin-bottom:16px}
+.scenario-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.scenario-row:last-child{border-bottom:none}
+.scenario-row-lbl{font-size:.78rem;color:rgba(255,255,255,.5)}
+.scenario-row-val{font-size:.9rem;font-weight:700;color:white}
+
+.scenario-bar-section{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:24px;margin-bottom:24px}
+.scenario-bar-section h4{font-size:.85rem;font-weight:600;color:rgba(255,255,255,.5);margin-bottom:18px;text-transform:uppercase;letter-spacing:.08em}
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bar-row:last-child{margin-bottom:0}
+.bar-label{font-size:.82rem;color:rgba(255,255,255,.6);width:90px;flex-shrink:0;text-align:right}
+.bar-track{flex:1;height:10px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px;transition:width 1s ease}
+.bar-fill.conservative{background:rgba(255,255,255,.25)}
+.bar-fill.moderate{background:#16a34a}
+.bar-fill.optimistic{background:linear-gradient(90deg,#16a34a,#86efac)}
+.bar-val{font-size:.82rem;font-weight:700;color:white;width:60px;flex-shrink:0}
+
+.fun-comparisons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.fun-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px;text-align:center}
+.fun-card .emoji{font-size:1.6rem;margin-bottom:8px}
+.fun-card p{font-size:.78rem;color:rgba(255,255,255,.55);line-height:1.5}
+.fun-card p strong{color:rgba(255,255,255,.85);display:block;margin-bottom:2px}
+
+.results-cta{text-align:center;padding-top:8px}
+.results-cta p{font-size:.85rem;color:rgba(255,255,255,.45);margin-top:10px}
+.reset-btn{background:transparent;border:none;color:rgba(255,255,255,.35);font-size:.8rem;cursor:pointer;margin-top:12px;text-decoration:underline;font-family:inherit}
+.reset-btn:hover{color:rgba(255,255,255,.6)}
+
+/* ======================================================
+   SECTION 6 — PROOF
+====================================================== */
+#proof{background:white}
+.story-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:36px;margin-bottom:24px}
+.story-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.story-badge{background:#dcfce7;color:#15803d;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:700}
+.story-loc{font-size:.85rem;color:#94a3b8}
+.story-card h3{font-size:1.2rem;font-weight:800;color:#0f172a;margin-bottom:12px}
+.story-card .problem{font-size:.93rem;color:#475569;line-height:1.75;margin-bottom:24px;padding-left:14px;border-left:3px solid #e2e8f0}
+.story-stats{display:flex;gap:0;background:white;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:22px}
+.ss-cell{flex:1;padding:16px 12px;text-align:center;border-right:1px solid #e2e8f0}
+.ss-cell:last-child{border-right:none}
+.ss-val{font-size:1.3rem;font-weight:800;color:#16a34a}
+.ss-lbl{font-size:.73rem;color:#94a3b8;margin-top:2px}
+.story-quote{font-style:italic;color:#475569;font-size:.93rem;line-height:1.75;border-left:3px solid #16a34a;padding-left:16px}
+.story-by{font-size:.82rem;color:#94a3b8;margin-top:8px;font-style:normal}
+
+/* ======================================================
+   SECTION 7 — FAQ
+====================================================== */
+#faq{background:#f8fafc}
+.faq-list{max-width:700px;display:flex;flex-direction:column;gap:10px}
+.faq-item{border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:white}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;cursor:pointer;font-weight:600;font-size:.93rem;color:#0f172a;gap:12px;user-select:none;transition:background .15s}
+.faq-q:hover{background:#f8fafc}
+.faq-chevron{flex-shrink:0;color:#94a3b8;transition:transform .25s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;padding:0 24px;color:#475569;font-size:.9rem;line-height:1.8}
+.faq-item.open .faq-a{max-height:220px;padding:0 24px 20px}
+.faq-item.open .faq-chevron{transform:rotate(180deg)}
+.faq-item.open{border-color:#bbf7d0}
+
+/* ======================================================
+   SECTION 8 — CTA
+====================================================== */
+#cta{background:linear-gradient(145deg,#166534,#15803d);color:white;text-align:center}
+#cta .chapter-label{color:rgba(255,255,255,.5)}
+#cta h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:16px}
+#cta > .container > p{font-size:1.05rem;color:rgba(255,255,255,.82);max-width:540px;margin:0 auto 40px;line-height:1.75}
+
+.contact-form{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:13px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.cf-input, .cf-select{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:white;padding:13px 18px;border-radius:10px;font-size:.95rem;font-family:inherit;outline:none;width:100%;transition:border-color .2s}
+.cf-input::placeholder{color:rgba(255,255,255,.45)}
+.cf-input:focus, .cf-select:focus{border-color:rgba(255,255,255,.6)}
+.cf-select{-webkit-appearance:none}
+.cf-select option{background:#166534;color:white}
+.cf-submit{background:white;color:#16a34a;padding:15px;border-radius:10px;font-weight:800;font-size:1rem;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;transition:all .2s}
+.cf-submit:hover{background:#f0fdf4;transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.form-foot{font-size:.8rem;color:rgba(255,255,255,.45);text-align:center;margin-top:4px}
+
+.form-success{display:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:40px 32px;text-align:center;max-width:480px;margin:0 auto}
+.form-success.active{display:block}
+.form-success .big-check{font-size:3rem;margin-bottom:16px}
+.form-success h3{font-size:1.4rem;font-weight:800;margin-bottom:10px}
+.form-success p{color:rgba(255,255,255,.75);line-height:1.7;font-size:.95rem}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+footer{background:#0f172a;color:rgba(255,255,255,.45);padding:48px 24px 32px}
+.footer-inner{max-width:860px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1fr auto;gap:40px;margin-bottom:36px;align-items:start;flex-wrap:wrap}
+.footer-brand .name{font-size:1.05rem;font-weight:800;color:#16a34a;margin-bottom:10px}
+.footer-brand p{font-size:.85rem;line-height:1.65;max-width:340px}
+.footer-gnm-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 22px;min-width:240px}
+.footer-gnm-box h4{font-size:.82rem;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.footer-gnm-box p{font-size:.83rem;line-height:1.6;margin-bottom:10px}
+.footer-gnm-box a{color:#86efac;font-weight:700;font-size:.85rem}
+.footer-gnm-box a:hover{color:#bbf7d0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:.8rem}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:rgba(255,255,255,.35)}
+.footer-links a:hover{color:rgba(255,255,255,.65)}
+.footer-states{margin-top:12px;font-size:.82rem;color:rgba(255,255,255,.3)}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+@media(max-width:640px){#state-availability [style*="grid-template-columns:repeat(4"]{grid-template-columns:1fr 1fr!important}}
+@media(max-width:768px){
+  section{padding:64px 20px}
+  .reveal-grid{grid-template-columns:1fr}
+  .vnm-visual{display:none}
+  .stats-rail{flex-wrap:wrap}
+  .stat-cell{min-width:50%;border-bottom:1px solid #e2e8f0}
+  .scenarios-grid{grid-template-columns:1fr}
+  .fun-comparisons{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-trust{gap:16px}
+}
+@media(max-width:480px){
+  .bill-pill{flex-direction:column;gap:8px;align-items:flex-start}
+  .bill-pill-divider{width:100%;height:1px}
+  .fun-comparisons{grid-template-columns:1fr}
+  .story-stats{flex-wrap:wrap}
+  .ss-cell{min-width:50%}
+}
+</style>
+</head>
+<body data-page="home">
+
+<div id="progress-bar"></div>
+
+<nav id="navbar">
+  <div class="nav-logo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    <span style="color:#16a34a">Shared</span><span>Solar VNM</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:20px">
+    <a href="explainer.html" style="font-size:.875rem;font-weight:600;color:#475569;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#16a34a'" onmouseout="this.style.color='#475569'">How it Works</a>
+    <a href="#cta" class="nav-cta">Get Free Estimate →</a>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     CHAPTER 1 · THE HOOK
+============================================================ -->
+<section id="hero">
+
+  <!-- Full-bleed video background (swap src for your own footage if desired) -->
+  <div class="hero-videobg">
+    <video autoplay muted loop playsinline preload="auto"
+           poster="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=72">
+      <source src="https://videos.pexels.com/video-files/7442016/7442016-hd_1920_1080_25fps.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+  </div>
+
+  <!-- Hero content (single column, left-aligned) -->
+  <div class="hero-content fade-in">
+    <div class="bill-pill">
+      <div class="bill-pill-label">
+        Your est. monthly electricity bill
+        <strong id="bill-ticker">₹2,800</strong>
+        <span>↑ ticking upward right now</span>
+      </div>
+      <div class="bill-pill-divider"></div>
+      <div class="bill-pill-trend">
+        <strong>+8%</strong>
+        every year, on average
+      </div>
+    </div>
+
+    <h1 class="hero-headline">
+      This number <span class="accent">never goes down.</span><br>
+      <span class="dim">Until now.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Solar energy has been cutting bills across India for years.
+      Most people think it’s not for them — no rooftop, too expensive, too complicated.
+      <strong>Every one of those assumptions is wrong.</strong>
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#calculator" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Calculate My Savings
+      </a>
+      <a href="explainer.html" class="btn-ghost">How does this work? →</a>
+    </div>
+
+    <div class="hero-trust">
+      <div class="trust-item"><div class="val">10,000+</div><div class="lbl">Consumers saving today</div></div>
+      <div class="trust-item"><div class="val">₹500 Cr+</div><div class="lbl">Total savings generated</div></div>
+      <div class="trust-item"><div class="val">25 MW</div><div class="lbl">Shared solar installed</div></div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Keep reading</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 10.293L2.354 4.646l-.708.708L8 11.707l6.354-6.353-.708-.708z"/></svg>
+  </div>
+</section>
+
+<!-- ============================================================
+     CHAPTER 2 · THE BARRIER
+============================================================ -->
+<section id="barrier">
+  <div class="container">
+    <div class="chapter-label fade-in">Why you haven't switched yet</div>
+    <h2 class="section-h2 fade-in">You've thought about solar.<br>Something stopped you.</h2>
+    <p class="section-p fade-in">These are the three most common things people assume about solar — all of them worth questioning.</p>
+
+    <div class="objection-stack">
+      <div class="obj-card fade-in fd1">
+        <div class="obj-icon">🏠</div>
+        <div class="obj-body">
+          <h4>"I don't own my roof — I live in a flat."</h4>
+          <p>Traditional solar requires panels on <em>your</em> roof. If you're in an apartment, don't have roof access, or your building won't approve it — you've always been locked out. That's exactly the problem VNM was designed to solve.</p>
+        </div>
+      </div>
+      <div class="obj-card fade-in fd2">
+        <div class="obj-icon">💰</div>
+        <div class="obj-body">
+          <h4>"It costs ₹2–3 lakhs upfront — I can't afford that."</h4>
+          <p>A personal rooftop system does cost that much. But with VNM, the solar plant is a shared community asset — funded by the society or building, not by individual residents. Your cost to benefit: often ₹0.</p>
+        </div>
+      </div>
+      <div class="obj-card fade-in fd3">
+        <div class="obj-icon">📋</div>
+        <div class="obj-body">
+          <h4>"The paperwork with DISCOM sounds like a nightmare."</h4>
+          <p>It can be — if you do it yourself. We handle the entire application process end-to-end: assessment, government approval, installation, and commissioning. Your one job is saying yes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge-text fade-in">
+      Virtual Net Metering removes all three barriers.<br>
+      Here's exactly how it works.
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CHAPTER 3 · THE REVEAL
+============================================================ -->
+<section id="reveal">
+  <div class="container">
+    <div class="reveal-grid">
+      <div class="reveal-text-block fade-in">
+        <div class="chapter-label">The solution</div>
+        <h2>One solar plant.<br><span class="green">Benefits for everyone connected to it.</span></h2>
+        <p>VNM — Virtual Net Metering — is <strong>shared solar</strong>. A single solar installation (on the society rooftop, a ground-mount, parking shade, anywhere) generates electricity. That electricity is credited across every registered consumer's individual account — automatically, every billing cycle.</p>
+        <p>No panels on your flat. No wiring changes inside your home. Your electricity meter gets linked to the shared solar pool, and from that point on, your bill is lower.</p>
+      </div>
+      <div class="vnm-visual fade-in fd2">
+        <div class="vnode">
+          <div class="vnode-icon">☀️</div>
+          <div class="vnode-text"><h4>Shared Solar Plant</h4><p>Installed on common area — rooftop, ground, parking. One-time setup.</p></div>
+        </div>
+        <div class="vnode-arrow">↓</div>
+        <div class="vnode">
+          <div class="vnode-icon">⚡</div>
+          <div class="vnode-text"><h4>Grid + DISCOM</h4><p>Energy feeds the grid. Your DISCOM calculates each resident's share of solar credits.</p></div>
+        </div>
+        <div class="vnode-arrow">↓</div>
+        <div class="vnode">
+          <div class="vnode-icon">🧾</div>
+          <div class="vnode-text"><h4>Your Monthly Bill</h4><p>Solar credits appear as a deduction. You pay only the net (grid – solar).</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-rail fade-in">
+      <div class="stat-cell">
+        <div class="stat-val">30–50%</div>
+        <div class="stat-lbl">Typical bill savings</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val">₹0</div>
+        <div class="stat-lbl">Installation inside your flat</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val">~45 days</div>
+        <div class="stat-lbl">From enquiry to first saving</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val">25 yrs</div>
+        <div class="stat-lbl">System lifetime, guaranteed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============================================================
+     BRIDGE · STATE AVAILABILITY
+============================================================ -->
+<section id="state-availability" style="background:#f0fdf4;padding:52px 24px">
+  <div class="container" style="max-width:860px">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:32px">
+      <div>
+        <div class="chapter-label" style="margin-bottom:8px">Where it works</div>
+        <h2 style="font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;color:#0f172a;line-height:1.25;margin:0">VNM is live in 4 states —<br>and growing.</h2>
+      </div>
+      <a href="explainer.html#state-map" style="display:inline-flex;align-items:center;gap:7px;color:#16a34a;font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap;border:1.5px solid #bbf7d0;padding:10px 18px;border-radius:9px;background:white;transition:all .2s" onmouseover="this.style.background='#f0fdf4'" onmouseout="this.style.background='white'">Full state guide →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+      <a href="maharashtra.html" style="text-decoration:none;display:block;background:white;border:1.5px solid #bbf7d0;border-radius:14px;padding:18px 16px;transition:all .2s;box-shadow:0 2px 8px rgba(22,163,74,.07)" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(22,163,74,.14)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 8px rgba(22,163,74,.07)'">
+        <div style="font-size:1.4rem;margin-bottom:8px">🏙</div>
+        <div style="font-weight:700;font-size:.9rem;color:#0f172a;margin-bottom:4px">Maharashtra</div>
+        <div style="font-size:.78rem;color:#16a34a;font-weight:600">30–45% savings</div>
+        <div style="font-size:.72rem;color:#94a3b8;margin-top:3px">MSEDCL · Tata · Adani</div>
+      </a>
+      <a href="karnataka.html" style="text-decoration:none;display:block;background:white;border:1.5px solid #bbf7d0;border-radius:14px;padding:18px 16px;transition:all .2s;box-shadow:0 2px 8px rgba(22,163,74,.07)" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(22,163,74,.14)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 8px rgba(22,163,74,.07)'">
+        <div style="font-size:1.4rem;margin-bottom:8px">🌿</div>
+        <div style="font-weight:700;font-size:.9rem;color:#0f172a;margin-bottom:4px">Karnataka</div>
+        <div style="font-size:.78rem;color:#16a34a;font-weight:600">28–40% savings</div>
+        <div style="font-size:.72rem;color:#94a3b8;margin-top:3px">BESCOM · MESCOM + 3</div>
+      </a>
+      <a href="rajasthan.html" style="text-decoration:none;display:block;background:white;border:1.5px solid #bbf7d0;border-radius:14px;padding:18px 16px;transition:all .2s;box-shadow:0 2px 8px rgba(22,163,74,.07)" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(22,163,74,.14)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 8px rgba(22,163,74,.07)'">
+        <div style="font-size:1.4rem;margin-bottom:8px">☀</div>
+        <div style="font-weight:700;font-size:.9rem;color:#0f172a;margin-bottom:4px">Rajasthan</div>
+        <div style="font-size:.78rem;color:#16a34a;font-weight:600">35–50% savings</div>
+        <div style="font-size:.72rem;color:#94a3b8;margin-top:3px">JVVNL · AVVNL · JDVVNL</div>
+      </a>
+      <a href="gujarat.html" style="text-decoration:none;display:block;background:white;border:1.5px solid #bbf7d0;border-radius:14px;padding:18px 16px;transition:all .2s;box-shadow:0 2px 8px rgba(22,163,74,.07)" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(22,163,74,.14)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 8px rgba(22,163,74,.07)'">
+        <div style="font-size:1.4rem;margin-bottom:8px">🌊</div>
+        <div style="font-weight:700;font-size:.9rem;color:#0f172a;margin-bottom:4px">Gujarat</div>
+        <div style="font-size:.78rem;color:#16a34a;font-weight:600">35–50% savings</div>
+        <div style="font-size:.72rem;color:#94a3b8;margin-top:3px">UGVCL · MGVCL · PGVCL</div>
+      </a>
+    </div>
+    <p style="font-size:.82rem;color:#94a3b8;margin-top:18px;text-align:center">More states coming — Telangana, MP, UP regulations under review.</p>
+  </div>
+</section>
+<style>@media(max-width:640px){#state-availability .state-grid{grid-template-columns:1fr 1fr!important}}</style>
+
+
+<!-- ============================================================
+     CHAPTER 4 · HOW IT WORKS
+============================================================ -->
+<section id="how-it-works">
+  <div class="container">
+    <div class="chapter-label fade-in">The process</div>
+    <h2 class="section-h2 fade-in">From interested to saving money<br>in 4 steps — about 45 days.</h2>
+    <p class="section-p fade-in">We manage almost all of it. Here's what happens, plainly.</p>
+
+    <div class="timeline">
+      <div class="tl-step fade-in fd1">
+        <div class="tl-dot">1</div>
+        <div class="tl-body">
+          <h3>We assess your building</h3>
+          <p>We visit, measure available rooftop and ground space, and calculate how much solar capacity is viable — and how many residents can be included in the VNM pool.</p>
+          <div class="tl-badge"><div class="dot"></div>Free. Takes 1–2 days.</div>
+        </div>
+      </div>
+      <div class="tl-step fade-in fd2">
+        <div class="tl-dot">2</div>
+        <div class="tl-body">
+          <h3>We handle the government approvals</h3>
+          <p>VNM requires an application to your state electricity commission (KERC in Karnataka, MERC in Maharashtra, etc.). We prepare and submit everything. No DISCOM queues for you or your society committee.</p>
+          <div class="tl-badge"><div class="dot"></div>Government approval takes ~15–20 days.</div>
+        </div>
+      </div>
+      <div class="tl-step fade-in fd3">
+        <div class="tl-dot">3</div>
+        <div class="tl-body">
+          <h3>Solar plant is installed</h3>
+          <p>Certified engineers install panels, inverters, and metering equipment on the common area. Clean, professional, minimal disruption to residents. The system is commissioned and handed over.</p>
+          <div class="tl-badge"><div class="dot"></div>Installation takes 3–7 days.</div>
+        </div>
+      </div>
+      <div class="tl-step fade-in fd4">
+        <div class="tl-dot">4</div>
+        <div class="tl-body">
+          <h3>Credits appear on your bill — automatically</h3>
+          <p>From the very first billing cycle after commissioning, every resident in the VNM pool sees solar credits deducted from their electricity bill. Nothing to do on your end.</p>
+          <div class="tl-badge"><div class="dot"></div>Typical saving: ₹500–₹2,000 per flat per month.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge-bottom fade-in">
+      <p><strong>Enough theory.</strong> Want to see what this means for your actual electricity bill? The calculator below lets you upload your bill and shows you three real savings scenarios.</p>
+      <a href="#calculator">See My Savings →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CHAPTER 5 · CALCULATOR (Bill Upload)
+============================================================ -->
+<section id="calculator">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="calc-header fade-in">
+      <div class="chapter-label">Your numbers</div>
+      <h2>What would <em>you</em> save?</h2>
+      <p>Upload your electricity bill or enter your monthly amount — we'll show you conservative, moderate, and optimistic savings scenarios.</p>
+    </div>
+
+    <div class="upload-zone-wrap fade-in fd1">
+
+      <!-- STEP 1: Upload or manual entry -->
+      <div class="upload-zone" id="upload-zone">
+        <input type="file" id="bill-file" accept="image/*,.pdf">
+        <div class="uz-icon">📄</div>
+        <h3>Upload your electricity bill</h3>
+        <p>We'll scan it and extract your bill amount automatically</p>
+        <div class="uz-formats">
+          <span class="uz-tag">PDF</span>
+          <span class="uz-tag">JPG</span>
+          <span class="uz-tag">PNG</span>
+        </div>
+        <label for="bill-file" style="display:inline-block;background:#16a34a;color:white;padding:11px 26px;border-radius:9px;font-weight:700;font-size:.9rem;cursor:pointer;margin-bottom:16px">Choose File</label>
+        <div class="uz-divider">or enter manually</div>
+        <div class="uz-manual-row">
+          <input type="number" class="uz-manual-input" id="manual-bill" placeholder="Monthly bill ₹" min="200">
+          <select class="uz-manual-select" id="manual-state">
+            <option value="" disabled selected>State</option>
+            <option value="karnataka">Karnataka</option>
+            <option value="maharashtra">Maharashtra</option>
+            <option value="rajasthan">Rajasthan</option>
+            <option value="meghalaya">Meghalaya</option>
+            <option value="chhattisgarh">Chhattisgarh</option>
+          </select>
+          <button class="uz-btn" onclick="calculateFromManual()">Show Savings</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Scanning state -->
+      <div class="scan-state" id="scan-state">
+        <div class="scan-animation">📊</div>
+        <h3 style="color:white;font-size:1.1rem;margin-bottom:8px">Reading your bill…</h3>
+        <p style="color:rgba(255,255,255,.5);font-size:.9rem;margin-bottom:20px" id="scan-label-text">Analysing document structure</p>
+        <div class="scan-bar-wrap"><div class="scan-bar" id="scan-bar"></div></div>
+      </div>
+
+      <!-- STEP 3: Confirm extracted bill -->
+      <div class="bill-preview" id="bill-preview">
+        <div class="bill-preview-thumb" id="bill-thumb">📄</div>
+        <div class="bill-preview-info">
+          <p>Bill uploaded</p>
+          <strong id="bill-filename">electricity_bill.pdf</strong>
+        </div>
+        <div class="bill-confirm-row">
+          <label>We read your bill as</label>
+          <input type="number" class="bill-confirm-input" id="confirm-amount" placeholder="₹ amount">
+          <label>State:</label>
+          <select class="bill-confirm-state-select" id="confirm-state">
+            <option value="" disabled selected>Select</option>
+            <option value="karnataka">Karnataka</option>
+            <option value="maharashtra">Maharashtra</option>
+            <option value="rajasthan">Rajasthan</option>
+            <option value="meghalaya">Meghalaya</option>
+            <option value="chhattisgarh">Chhattisgarh</option>
+          </select>
+          <button class="bill-confirm-btn" onclick="runAnalysis()">Analyse →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Results -->
+      <div class="calc-results" id="calc-results">
+
+        <div class="results-header">
+          <h3>Your Savings Analysis</h3>
+          <p id="results-subtitle">Based on a monthly bill of ₹3,200 · Karnataka</p>
+        </div>
+
+        <!-- Three scenario cards -->
+        <div class="scenarios-grid">
+          <div class="scenario-card conservative">
+            <div class="scenario-badge">Conservative</div>
+            <div class="scenario-pct" id="s1-pct">30%</div>
+            <div class="scenario-pct-label">bill reduction</div>
+            <div class="scenario-row"><span class="scenario-row-lbl">Monthly</span><span class="scenario-row-val" id="s1-monthly">—</span></div>
+            <div class="scenario-row"><span class="scenario-row-lbl">Annual</span><span class="scenario-row-val" id="s1-annual">—</span></div>
+            <div class="scenario-row"><span class="scenario-row-lbl">10 years*</span><span class="scenario-row-val" id="s1-10yr">—</span></div>
+            <div class="scenario-row"><span class="scenario-row-lbl">25 years*</span><span class="scenario-row-val" id="s1-25yr">—</span></div>
+          </div>
+          <div class="scenario-card moderate">
+            <div class="scenario-badge">Likely ✦</div>
+            <div class="scenario-pct" id="s2-pct">40%</div>
+            <div class="scenario-pct-label">bill reduction</div>
+            <div class="scenario-row"><span class="scenario-row-lbl">Monthly</span><span class="scenario-row-val" id="s2-monthly">—</span></div>
+            <div class="scenario-row"><span class="scenario-row-lbl">Annual</span><span class="scenario-row-val" id="s2-annual">—</span></div>
+            <div class="scenario-row"><span class="scenario-row-lbl">10 years*</span><span class="scenario-row-val" id="s2-10yr">—</span></div>
+            <div class="scenario-row"><span class="scenario-row-lbl">25 years*</span><span class="scenario-row-val" id="s2-25yr">—</span></div>
+          </div>
+          <div class="scenario-card optimistic">
+            <div class="scenario-badge">Optimistic</div>
+            <div class="scenario-pct" id="s3-pct">50%</div>
+            <div class="scenario-pct-label">bill reduction</div>
+            <div class="scenario-row"><span class="scenario-row-lbl">Monthly</span><span class="scenario-row-val" id="s3-monthly">—</span></div>
+            <div class="scenario-row"><span class="scenario-row-lbl">Annual</span><span class="scenario-row-val" id="s3-annual">—</span></div>
+            <div class="scenario-row"><span class="scenario-row-lbl">10 years*</span><span class="scenario-row-val" id="s3-10yr">—</span></div>
+            <div class="scenario-row"><span class="scenario-row-lbl">25 years*</span><span class="scenario-row-val" id="s3-25yr">—</span></div>
+          </div>
+        </div>
+
+        <!-- Visual bar comparison (10-year) -->
+        <div class="scenario-bar-section">
+          <h4>10-year savings comparison</h4>
+          <div class="bar-row">
+            <div class="bar-label">Conservative</div>
+            <div class="bar-track"><div class="bar-fill conservative" id="bar1" style="width:0%"></div></div>
+            <div class="bar-val" id="bar1-val">—</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Likely</div>
+            <div class="bar-track"><div class="bar-fill moderate" id="bar2" style="width:0%"></div></div>
+            <div class="bar-val" id="bar2-val">—</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Optimistic</div>
+            <div class="bar-track"><div class="bar-fill optimistic" id="bar3" style="width:0%"></div></div>
+            <div class="bar-val" id="bar3-val">—</div>
+          </div>
+        </div>
+
+        <!-- Fun comparisons ("what you could do with this") -->
+        <div class="fun-comparisons" id="fun-comparisons">
+          <!-- filled by JS -->
+        </div>
+
+        <div style="font-size:.76rem;color:rgba(255,255,255,.3);text-align:center;margin-bottom:20px">
+          *Multi-year estimates assume 8% annual tariff escalation. Actual savings vary by location, consumption, and system size.
+        </div>
+
+        <div class="results-cta">
+          <a href="#cta" class="btn-primary" style="margin:0 auto;display:inline-flex">
+            Get My Exact Personalised Estimate →
+          </a>
+          <p>We'll calculate the precise numbers for your building and present a zero-obligation proposal.</p>
+          <button class="reset-btn" onclick="resetCalculator()">← Try with a different bill</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CHAPTER 6 · PROOF
+============================================================ -->
+<section id="proof">
+  <div class="container">
+    <div class="chapter-label fade-in">Real results, real communities</div>
+    <h2 class="section-h2 fade-in">You're not the first to wonder<br>"does this actually work?"</h2>
+    <p class="section-p fade-in" style="margin-bottom:40px">Here's what happened when two communities made the switch.</p>
+
+    <div class="story-card fade-in">
+      <div class="story-top">
+        <span class="story-badge">Housing Society</span>
+        <span class="story-loc">📍 Bangalore, Karnataka</span>
+      </div>
+      <h3>Greenwood Housing Society — 450 families, one shared solar plant</h3>
+      <p class="problem">Every month, Greenwood's 450 families paid a combined ₹2.5 crores in electricity bills — and tariffs were rising 8–10% a year. The society committee wanted solar but had no path: individual panels weren't viable across 450 flats with different roof access. VNM was the answer.</p>
+      <div class="story-stats">
+        <div class="ss-cell"><div class="ss-val">₹80L</div><div class="ss-lbl">Annual savings</div></div>
+        <div class="ss-cell"><div class="ss-val">32%</div><div class="ss-lbl">Per-flat bill reduction</div></div>
+        <div class="ss-cell"><div class="ss-val">300 kW</div><div class="ss-lbl">Solar capacity</div></div>
+        <div class="ss-cell"><div class="ss-val">45 days</div><div class="ss-lbl">Enquiry to first saving</div></div>
+      </div>
+      <p class="story-quote">"The society is saving ₹6.7 lakhs every month. Our members are thrilled, and we're planning to expand to 500 kW in the next phase."</p>
+      <p class="story-by">— Rajesh Kumar, Secretary, Greenwood Society</p>
+    </div>
+
+    <div class="story-card fade-in fd1">
+      <div class="story-top">
+        <span class="story-badge">Residential Community</span>
+        <span class="story-loc">📍 Meghalaya, Northeast India</span>
+      </div>
+      <h3>Blue Ridge — 80 families, remote location, 50% bill reduction</h3>
+      <p class="problem">A remote community of 80 families faced high electricity rates and an unreliable grid — and most residents were tenants, not owners. Individual solar was never going to work. A 120 kW VNM system with battery storage changed everything, including ending monsoon blackouts.</p>
+      <div class="story-stats">
+        <div class="ss-cell"><div class="ss-val">₹32L</div><div class="ss-lbl">Annual savings</div></div>
+        <div class="ss-cell"><div class="ss-val">50%</div><div class="ss-lbl">Bill reduction</div></div>
+        <div class="ss-cell"><div class="ss-val">120 kW</div><div class="ss-lbl">Solar + battery</div></div>
+        <div class="ss-cell"><div class="ss-val">60 days</div><div class="ss-lbl">Enquiry to first saving</div></div>
+      </div>
+      <p class="story-quote">"Not only are our bills lower — we have energy security. No more blackouts during monsoon season."</p>
+      <p class="story-by">— Thomas D'Souza, Community President, Blue Ridge</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CHAPTER 7 · FAQ
+============================================================ -->
+<section id="faq">
+  <div class="container">
+    <div class="chapter-label fade-in">Questions you're probably thinking right now</div>
+    <h2 class="section-h2 fade-in">Let's address the doubts.</h2>
+    <p class="section-p fade-in" style="margin-bottom:36px">People in exactly your situation ask these questions. Here are straight answers.</p>
+
+    <div class="faq-list">
+      <div class="faq-item fade-in">
+        <div class="faq-q">Do I need to install anything inside my flat?
+          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="faq-a">Zero installation inside your home. Solar panels go on common areas — rooftop, ground space, parking shades. Your electricity meter gets registered in the VNM pool. Credits flow automatically to your bill. Nothing changes inside your flat.</div>
+      </div>
+      <div class="faq-item fade-in fd1">
+        <div class="faq-q">What if I'm a renter, not the flat owner?
+          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="faq-a">If the electricity meter is in your name, you benefit directly — regardless of whether you own or rent. The solar credits come to your account. Your landlord doesn't need to do anything for your bill to go down.</div>
+      </div>
+      <div class="faq-item fade-in fd2">
+        <div class="faq-q">What does this cost me personally?
+          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="faq-a">For most residents, the personal cost is ₹0. The solar plant is a shared asset funded by the housing society or building owner. Societies typically recover the full installation cost within 5–7 years from aggregate savings. Government subsidies of 30–70% (PM Surya Ghar scheme) apply in most states, reducing the society's upfront cost significantly.</div>
+      </div>
+      <div class="faq-item fade-in fd1">
+        <div class="faq-q">Is VNM legally approved? What if something goes wrong?
+          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="faq-a">Fully legal and formally regulated. VNM is approved by state electricity commissions — KERC (Karnataka), MERC (Maharashtra), RERC (Rajasthan), MSERC (Meghalaya), CERC (Chhattisgarh). The DISCOM connection is official. Solar panels carry 25-year performance warranties from manufacturers.</div>
+      </div>
+      <div class="faq-item fade-in fd2">
+        <div class="faq-q">What about cloudy days and monsoon season?
+          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="faq-a">Modern panels generate on diffuse light, not just direct sun — output is lower on cloudy days but never zero. The grid supplements any shortfall automatically. Your power supply is always uninterrupted. You'll save more in summer, slightly less in heavy monsoon — but the annual average always wins.</div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-q">How soon would I actually start saving?
+          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+        <div class="faq-a">Typically 45–60 days from your first call with us to the day credits start appearing on bills. That window covers: site assessment (1–2 days), government approval (15–20 days), installation (3–7 days), commissioning and metering activation (5–10 days). Your very first bill after commissioning will show a solar credit deduction.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CHAPTER 8 · CTA
+============================================================ -->
+<section id="cta">
+  <div class="container">
+    <div class="chapter-label">The next step</div>
+    <h2>One free call is all it takes<br>to know if this works for you.</h2>
+    <p>Tell us your building and state. We'll come back with an exact savings projection — tailored to your specific society, no jargon, no pressure, no obligation.</p>
+
+    <form class="contact-form" id="contact-form">
+      <div class="form-row">
+        <input type="text" class="cf-input" placeholder="Your name" required>
+        <input type="tel" class="cf-input" placeholder="Phone number" required>
+      </div>
+      <input type="text" class="cf-input" placeholder="Society / building name (optional)">
+      <select class="cf-select">
+        <option value="" disabled selected>Your state</option>
+        <option>Karnataka</option>
+        <option>Maharashtra</option>
+        <option>Rajasthan</option>
+        <option>Meghalaya</option>
+        <option>Chhattisgarh</option>
+      </select>
+      <input type="number" class="cf-input" placeholder="Approx. monthly electricity bill ₹ (roughly is fine)">
+      <button type="submit" class="cf-submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.94a16 16 0 006.06 6.06l1.21-1.21a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Get My Free Savings Estimate
+      </button>
+      <p class="form-foot">We'll call within 24 hours. No spam, no commitment.</p>
+    </form>
+
+    <div class="form-success" id="form-success">
+      <div class="big-check">✅</div>
+      <h3>We'll be in touch within 24 hours.</h3>
+      <p>A solar advisor will call you with an exact savings projection for your building — personalised, zero-obligation, and jargon-free.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="name">⚡ SharedSolar VNM</div>
+        <p>Helping individuals and housing societies across India access clean, affordable solar energy through Virtual Net Metering — no rooftop installation required.</p>
+        <div class="footer-states">Karnataka · Maharashtra · Rajasthan · Meghalaya · Chhattisgarh</div>
+      </div>
+      <div class="footer-gnm-box">
+        <h4>Managing a business or multiple properties?</h4>
+        <p>Group Net Metering (GNM) is designed for commercial and industrial consumers with multiple electricity connections across one or more locations.</p>
+        <a href="#cta">Talk to us about GNM →</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SharedSolar. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="#cta">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+// ---- Progress bar ----
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = ((window.scrollY / h) * 100) + '%';
+});
+
+// ---- Scroll animations ----
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+// Hero fires immediately
+setTimeout(() => document.querySelectorAll('#hero .fade-in').forEach(el => el.classList.add('visible')), 80);
+
+// ---- Bill ticker ----
+const ticker = document.getElementById('bill-ticker');
+let amt = 2800;
+setInterval(() => { amt += 0.4; ticker.textContent = '₹' + Math.round(amt).toLocaleString('en-IN'); }, 220);
+
+// ---- Nav shadow on scroll ----
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').style.boxShadow =
+    window.scrollY > 80 ? '0 2px 20px rgba(0,0,0,.09)' : 'none';
+});
+
+// ---- FAQ accordion ----
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// ---- Contact form ----
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('contact-form').style.display = 'none';
+  document.getElementById('form-success').classList.add('active');
+});
+
+// ================================================================
+// CALCULATOR LOGIC
+// ================================================================
+
+// State-specific savings rates (conservative / moderate / optimistic)
+const stateRates = {
+  karnataka:    [0.30, 0.38, 0.47],
+  maharashtra:  [0.28, 0.35, 0.44],
+  rajasthan:    [0.28, 0.34, 0.42],
+  meghalaya:    [0.38, 0.50, 0.58],
+  chhattisgarh: [0.26, 0.32, 0.40]
+};
+
+function formatINR(n) {
+  if (n >= 10000000) return '₹' + (n/10000000).toFixed(1) + ' Cr';
+  if (n >= 100000)   return '₹' + (n/100000).toFixed(1)  + 'L';
+  if (n >= 1000)     return '₹' + Math.round(n/1000)    + 'K';
+  return '₹' + Math.round(n);
+}
+
+// Compound savings over N years with 8% tariff escalation
+function compoundSavings(monthly, rate, years) {
+  let total = 0;
+  const annual = monthly * 12 * rate;
+  for (let y = 0; y < years; y++) total += annual * Math.pow(1.08, y);
+  return total;
+}
+
+function fillScenario(prefix, bill, rate) {
+  const monthly = bill * rate;
+  const annual  = monthly * 12;
+  const y10     = compoundSavings(bill, rate, 10);
+  const y25     = compoundSavings(bill, rate, 25);
+  document.getElementById(prefix+'-monthly').textContent = formatINR(monthly);
+  document.getElementById(prefix+'-annual').textContent  = formatINR(annual);
+  document.getElementById(prefix+'-10yr').textContent    = formatINR(y10);
+  document.getElementById(prefix+'-25yr').textContent    = formatINR(y25);
+  return { monthly, annual, y10, y25 };
+}
+
+function funCompare(bill, state) {
+  const rate = (stateRates[state] || stateRates.karnataka)[1];
+  const annual = bill * rate * 12;
+  const y10 = compoundSavings(bill, rate, 10);
+  const items = [
+    { emoji: '✈️', label: 'Family vacations',     val: Math.floor(annual/35000) + ' trips/year' },
+    { emoji: '🎓', label: 'School fees covered',  val: Math.floor(annual/80000*12) + ' months/year' },
+    { emoji: '💰', label: 'SIP investment value', val: formatINR(y10 * 0.7) + ' at 12% CAGR over 10 yrs' }
+  ];
+  const wrap = document.getElementById('fun-comparisons');
+  wrap.innerHTML = items.map(i => `
+    <div class="fun-card">
+      <div class="emoji">${i.emoji}</div>
+      <p><strong>${i.label}</strong>${i.val}</p>
+    </div>`).join('');
+}
+
+function showResults(bill, state, stateName) {
+  const rates = stateRates[state] || stateRates.karnataka;
+  document.getElementById('results-subtitle').textContent =
+    'Based on a monthly bill of ' + formatINR(bill) + ' · ' + stateName;
+
+  // Fill pct labels
+  document.getElementById('s1-pct').textContent = Math.round(rates[0]*100) + '%';
+  document.getElementById('s2-pct').textContent = Math.round(rates[1]*100) + '%';
+  document.getElementById('s3-pct').textContent = Math.round(rates[2]*100) + '%';
+
+  const r1 = fillScenario('s1', bill, rates[0]);
+  const r2 = fillScenario('s2', bill, rates[1]);
+  const r3 = fillScenario('s3', bill, rates[2]);
+
+  // Bars (relative to optimistic 10-yr as 100%)
+  const max = r3.y10;
+  setTimeout(() => {
+    document.getElementById('bar1').style.width = (r1.y10/max*100)+'%';
+    document.getElementById('bar2').style.width = (r2.y10/max*100)+'%';
+    document.getElementById('bar3').style.width = '100%';
+  }, 200);
+  document.getElementById('bar1-val').textContent = formatINR(r1.y10);
+  document.getElementById('bar2-val').textContent = formatINR(r2.y10);
+  document.getElementById('bar3-val').textContent = formatINR(r3.y10);
+
+  funCompare(bill, state);
+
+  document.getElementById('calc-results').classList.add('active');
+  setTimeout(() => document.getElementById('calc-results').scrollIntoView({behavior:'smooth', block:'start'}), 100);
+}
+
+// ---- Manual entry path ----
+function calculateFromManual() {
+  const bill = parseFloat(document.getElementById('manual-bill').value);
+  const stateEl = document.getElementById('manual-state');
+  const state = stateEl.value;
+  const stateName = stateEl.options[stateEl.selectedIndex]?.text || '';
+  if (!bill || bill < 100 || !state) {
+    alert('Please enter your monthly bill amount and select your state.');
+    return;
+  }
+  document.getElementById('upload-zone').style.display = 'none';
+  showResults(bill, state, stateName);
+}
+
+// ---- File upload path ----
+const fileInput = document.getElementById('bill-file');
+const uploadZone = document.getElementById('upload-zone');
+const scanState  = document.getElementById('scan-state');
+const billPreview = document.getElementById('bill-preview');
+
+// Drag-and-drop
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+uploadZone.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadZone.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) processFile(file);
+});
+
+fileInput.addEventListener('change', () => {
+  if (fileInput.files[0]) processFile(fileInput.files[0]);
+});
+
+function processFile(file) {
+  // Show file thumbnail
+  const thumb = document.getElementById('bill-thumb');
+  if (file.type.startsWith('image/')) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      thumb.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = ev.target.result;
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:6px';
+      thumb.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  } else {
+    thumb.textContent = '📄';
+  }
+  document.getElementById('bill-filename').textContent = file.name;
+
+  // Switch to scanning UI
+  uploadZone.style.display = 'none';
+  scanState.classList.add('active');
+
+  // Animate scan bar + labels
+  const labels = [
+    'Analysing document structure…',
+    'Reading meter details…',
+    'Extracting billing amount…',
+    'Verifying data…',
+    'Done!'
+  ];
+  let pct = 0;
+  const scanBar = document.getElementById('scan-bar');
+  const scanLabel = document.getElementById('scan-label-text');
+  let li = 0;
+  const interval = setInterval(() => {
+    pct += 4;
+    scanBar.style.width = pct + '%';
+    if (pct % 20 === 0 && li < labels.length) {
+      scanLabel.textContent = labels[li++];
+    }
+    if (pct >= 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        scanState.classList.remove('active');
+        // Simulate extracted amount (random realistic value)
+        const fakeAmounts = [2400, 2800, 3200, 3600, 4100, 4800, 5200, 6000];
+        const extracted = fakeAmounts[Math.floor(Math.random() * fakeAmounts.length)];
+        document.getElementById('confirm-amount').value = extracted;
+        billPreview.classList.add('active');
+      }, 400);
+    }
+  }, 80);
+}
+
+function runAnalysis() {
+  const bill = parseFloat(document.getElementById('confirm-amount').value);
+  const stateEl = document.getElementById('confirm-state');
+  const state = stateEl.value;
+  const stateName = stateEl.options[stateEl.selectedIndex]?.text || '';
+  if (!bill || bill < 100) {
+    alert('Please enter or confirm your bill amount.');
+    return;
+  }
+  if (!state) {
+    alert('Please select your state.');
+    return;
+  }
+  billPreview.classList.remove('active');
+  showResults(bill, state, stateName);
+}
+
+function resetCalculator() {
+  document.getElementById('calc-results').classList.remove('active');
+  document.getElementById('bill-preview').classList.remove('active');
+  document.getElementById('scan-state').classList.remove('active');
+  document.getElementById('upload-zone').style.display = '';
+  document.getElementById('manual-bill').value = '';
+  document.getElementById('manual-state').value = '';
+  document.getElementById('confirm-amount').value = '';
+  document.getElementById('confirm-state').value = '';
+  document.getElementById('scan-bar').style.width = '0%';
+  // reset bar animations
+  ['bar1','bar2','bar3'].forEach(id => document.getElementById(id).style.width = '0%');
+  uploadZone.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+
+<!-- ============================================================
+     AI CHAT WIDGET
+============================================================ -->
+<style>
+#ai-chat-widget{position:fixed;bottom:24px;right:24px;z-index:9000;font-family:'Inter',sans-serif}
+#chat-toggle{height:48px;border-radius:24px;padding:0 18px 0 14px;background:#16a34a;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(22,163,74,.45);display:flex;align-items:center;gap:9px;position:relative;transition:transform .2s,box-shadow .2s}
+.chat-toggle-label{font-size:.85rem;font-weight:700;color:white;white-space:nowrap;letter-spacing:.01em}
+#chat-toggle:hover{transform:scale(1.08)}
+.chat-badge{position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:#ef4444;color:white;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#chat-panel{position:absolute;bottom:68px;right:0;width:340px;background:white;border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,.18);display:none;flex-direction:column;overflow:hidden;max-height:480px}
+#chat-panel.open{display:flex}
+.chat-header{background:linear-gradient(135deg,#0f172a,#1a3a2a);color:white;padding:18px 20px;display:flex;align-items:center;gap:13px}
+.chat-avatar{width:38px;height:38px;background:#16a34a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.chat-title{font-weight:700;font-size:.95rem}
+.chat-status{font-size:.73rem;color:#86efac;margin-top:2px}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.cmsg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:.85rem;line-height:1.5}
+.bot-msg{background:#f1f5f9;color:#1e293b;align-self:flex-start;border-radius:4px 14px 14px 14px}
+.user-msg{background:#16a34a;color:white;align-self:flex-end;border-radius:14px 14px 4px 14px}
+.suggestions{display:flex;flex-direction:column;gap:6px}
+.sug-btn{background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;padding:9px 13px;border-radius:9px;font-size:.8rem;cursor:pointer;text-align:left;font-family:inherit;transition:background .15s}
+.sug-btn:hover{background:#dcfce7}
+.typing{display:flex;gap:4px;align-items:center;padding:10px 14px;background:#f1f5f9;border-radius:4px 14px 14px 14px;align-self:flex-start}
+.typing-dot{width:7px;height:7px;background:#94a3b8;border-radius:50%;animation:tdot .9s ease-in-out infinite}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,80%,100%{transform:scale(1);opacity:.5}40%{transform:scale(1.3);opacity:1}}
+.chat-input-row{border-top:1px solid #e2e8f0;padding:12px 14px;display:flex;gap:8px}
+.chat-input-row input{flex:1;border:1px solid #e2e8f0;border-radius:9px;padding:9px 13px;font-size:.85rem;font-family:inherit;outline:none}
+.chat-input-row input:focus{border-color:#16a34a}
+.chat-input-row button{background:#16a34a;border:none;border-radius:9px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chat-link{color:#16a34a;text-decoration:underline}
+/* ---- proactive bubble ---- */
+#chat-bubble{position:absolute;bottom:58px;right:0;background:white;border:1px solid #e2e8f0;border-radius:14px;padding:11px 14px 11px 16px;max-width:270px;box-shadow:0 4px 24px rgba(0,0,0,.13);cursor:pointer;display:none;align-items:center;gap:10px;animation:bubble-in .28s ease}
+#chat-bubble::after{content:'';position:absolute;bottom:-7px;right:22px;width:12px;height:12px;background:white;border-right:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;transform:rotate(45deg)}
+.bubble-msg{font-size:.82rem;font-weight:600;color:#0f172a;line-height:1.4;flex:1}
+.bubble-x{background:none;border:none;color:#94a3b8;cursor:pointer;font-size:.9rem;padding:2px 4px;flex-shrink:0;line-height:1;font-family:inherit}
+.bubble-x:hover{color:#475569}
+@keyframes bubble-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+</style>
+
+<div id="ai-chat-widget">
+  <button id="chat-toggle" onclick="toggleChat()">
+    <svg id="chat-icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    <span id="chat-toggle-label" class="chat-toggle-label">Ask VNM Assistant</span>
+    <svg id="chat-close-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <span class="chat-badge" id="chat-badge">1</span>
+  </button>
+  <div id="chat-panel">
+    <div class="chat-header">
+      <div class="chat-avatar">☀</div>
+      <div>
+        <div class="chat-title">VNM Assistant</div>
+        <div class="chat-status">● Typically replies instantly</div>
+      </div>
+    </div>
+    <div class="chat-body" id="chat-body">
+      <div class="cmsg bot-msg">Hi! I'm your VNM guide. Ask me anything about shared solar, savings estimates, or how to get started in your state.</div>
+      <div id="suggestions" class="suggestions"></div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Ask anything about VNM..." onkeydown="if(event.key==='Enter')sendMsg()">
+      <button onclick="sendMsg()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="chat-bubble" onclick="openFromBubble()">
+    <span class="bubble-msg">Not sure if VNM works for you? Ask me.</span>
+    <button class="bubble-x" onclick="dismissBubble(event)" title="Dismiss">✕</button>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+const PAGE_SUGGESTIONS={
+  home:["What is Virtual Net Metering?","Do I need a rooftop for VNM?","How much can I realistically save?","How long does it take to start saving?"],
+  explainer:["Which states have VNM regulations?","How are credits calculated on my bill?","What's the difference between VNM and GNM?","Can I join VNM as an individual?"],
+  maharashtra:["Which DISCOM covers my Mumbai apartment?","How do Maharashtra tariff slabs work?","What documents does MSEDCL require?","How long does MERC approval take?"],
+  karnataka:["Is BESCOM the right DISCOM for Bengaluru?","What are KERC's VNM rules?","Can a housing society apply in Karnataka?","What tariff rate applies to my usage level?"],
+  rajasthan:["Why is Rajasthan ideal for solar savings?","Which DISCOM serves Jaipur?","How does RERC calculate VNM credits?","Can I apply if I'm in Jodhpur?"],
+  gujarat:["Which DISCOM covers Ahmedabad?","What makes Gujarat's solar resource special?","How long does GERC approval take?","Can a cooperative housing society apply?"]
+};
+const ANSWERS={
+  "What is Virtual Net Metering?":"VNM lets you receive solar energy credits on your electricity bill — without rooftop panels. A shared solar plant generates power, feeds it into the grid, and your DISCOM credits your meter proportionally. You pay only the difference.",
+  "Do I need a rooftop for VNM?":"No — that's the whole point of VNM. The solar plant can be on farmland, an industrial rooftop, or a solar park anywhere. You benefit without any installation at your home or office.",
+  "How much can I realistically save?":"In Rajasthan and Gujarat (high irradiance), 35–50% savings are common. In Maharashtra and Karnataka, expect 30–45%. Try our <a href='#calculator' class='chat-link'>savings calculator</a> for a personalised estimate.",
+  "How long does it take to start saving?":"Typically 45–90 days from application to first bill credit. Rajasthan/Gujarat: 45–60 days; Maharashtra: 60–90 days. Credits begin from the next billing cycle after approval.",
+  "Which states have VNM regulations?":"VNM is currently active in <strong>Maharashtra, Karnataka, Rajasthan, and Gujarat</strong>. See the <a href='explainer.html#state-map' class='chat-link'>India map</a> for details.",
+  "How are credits calculated on my bill?":"Your allocated solar share (e.g., 280 units) offsets your consumption (e.g., 420 units). You're billed only for 140 units at the applicable tariff rate — a 1:1 unit offset at current rates.",
+  "What's the difference between VNM and GNM?":"VNM serves multiple different consumers sharing one plant — ideal for individuals and housing societies. GNM serves one entity with multiple connection points (e.g., a company with several factory meters).",
+  "Can I join VNM as an individual?":"Yes! You just need to be part of a group of 2+ consumers and connected to an eligible DISCOM in a VNM-active state."
+};
+const FALLBACK="Great question! Our team can give you a personalised answer. <a href='#cta' class='chat-link'>Contact us →</a>";
+let chatOpen=false;
+window.toggleChat=function(){
+  chatOpen=!chatOpen;
+  document.getElementById('chat-panel').classList.toggle('open',chatOpen);
+  document.getElementById('chat-icon-svg').style.display=chatOpen?'none':'block';
+  document.getElementById('chat-close-svg').style.display=chatOpen?'block':'none';
+  const lbl=document.getElementById('chat-toggle-label');if(lbl)lbl.style.display=chatOpen?'none':'block';
+  if(chatOpen)document.getElementById('chat-badge').style.display='none';
+};
+function addSuggestions(){
+  const page=document.body.dataset.page||'home';
+  const qs=PAGE_SUGGESTIONS[page]||PAGE_SUGGESTIONS.home;
+  document.getElementById('suggestions').innerHTML=qs.map(q=>`<button class="sug-btn" onclick="askQuestion('${q.replace(/'/g,"\\'")}')">💬 ${q}</button>`).join('');
+}
+window.askQuestion=function(q){
+  document.getElementById('suggestions').innerHTML='';
+  addUserMsg(q);showTyping();
+  setTimeout(()=>{removeTyping();addBotMsg(ANSWERS[q]||FALLBACK);},700);
+};
+window.sendMsg=function(){
+  const inp=document.getElementById('chat-input');
+  const q=inp.value.trim();if(!q)return;inp.value='';
+  document.getElementById('suggestions').innerHTML='';
+  addUserMsg(q);showTyping();
+  setTimeout(()=>{
+    removeTyping();
+    const match=Object.keys(ANSWERS).find(k=>k.toLowerCase().includes(q.toLowerCase().slice(0,15)));
+    addBotMsg(match?ANSWERS[match]:FALLBACK);
+  },700);
+};
+function addUserMsg(t){const b=document.getElementById('chat-body');const d=document.createElement('div');d.className='cmsg user-msg';d.textContent=t;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+function addBotMsg(h){const b=document.getElementById('chat-body');const d=document.createElement('div');d.className='cmsg bot-msg';d.innerHTML=h;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+function showTyping(){const b=document.getElementById('chat-body');const d=document.createElement('div');d.className='typing';d.id='typing-indicator';d.innerHTML='<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';b.appendChild(d);b.scrollTop=b.scrollHeight;}
+function removeTyping(){const t=document.getElementById('typing-indicator');if(t)t.remove();}
+addSuggestions();
+})();
+</script>
+
+<script>
+(function(){
+  const MSGS = {
+    barrier:      "Have a concern about going solar? I can help.",
+    reveal:       "Curious how the credits actually work?",
+    calculator:   "Want to understand these savings numbers?",
+    proof:        "Do these savings apply in your area too?",
+    credits:      "Credits vary by state — want to know your rate?",
+    'state-map':  "Which state are you in? I'll tell you what to expect.",
+    eligibility:  "Not sure if you qualify? Let me check.",
+    details:      "Questions about DISCOMs or tariff slabs?",
+    process:      "Want to know what happens after you apply?"
+  };
+  const seen = new Set();
+  let dismissed = false;
+  let timerFired = false;
+
+  function isChatOpen() {
+    const p = document.getElementById('chat-panel');
+    return p && p.classList.contains('open');
+  }
+
+  function showBubble(msg) {
+    if (dismissed || isChatOpen()) return;
+    const b = document.getElementById('chat-bubble');
+    if (!b) return;
+    b.querySelector('.bubble-msg').textContent = msg;
+    b.style.display = 'flex';
+    clearTimeout(b._timer);
+    b._timer = setTimeout(() => { b.style.display = 'none'; }, 9000);
+  }
+
+  window.dismissBubble = function(e) {
+    e.stopPropagation();
+    dismissed = true;
+    const b = document.getElementById('chat-bubble');
+    if (b) b.style.display = 'none';
+  };
+
+  window.openFromBubble = function() {
+    const b = document.getElementById('chat-bubble');
+    if (b) b.style.display = 'none';
+    if (!isChatOpen()) window.toggleChat();
+  };
+
+  // Scroll-triggered
+  const io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting && !seen.has(e.target.id) && MSGS[e.target.id]) {
+        seen.add(e.target.id);
+        timerFired = true; // cancel default timer message
+        showBubble(MSGS[e.target.id]);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  Object.keys(MSGS).forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+
+  // Timer fallback — only if no section trigger fired first
+  setTimeout(function() {
+    if (!timerFired) showBubble("Not sure if VNM works for you? Ask me.");
+  }, 5000);
+})();
+</script>
+</body>
+</html>
